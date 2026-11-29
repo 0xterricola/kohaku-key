@@ -10,8 +10,16 @@ SPEC.loader.exec_module(MODULE)
 ARCHIVE_SPEC = importlib.util.spec_from_file_location("archive_research", PATH.with_name("archive_research.py"))
 ARCHIVE = importlib.util.module_from_spec(ARCHIVE_SPEC)
 ARCHIVE_SPEC.loader.exec_module(ARCHIVE)
+PRIVATE_SPEC = importlib.util.spec_from_file_location("check_m386b_private", PATH.with_name("check_m386b_private.py"))
+PRIVATE = importlib.util.module_from_spec(PRIVATE_SPEC)
+PRIVATE_SPEC.loader.exec_module(PRIVATE)
 
 class EvidenceTests(unittest.TestCase):
+    def test_m386b_verifier_public_curve_conventions(self):
+        self.assertTrue(PRIVATE.on_curve(PRIVATE.BASE8))
+        self.assertEqual(PRIVATE.multiply(PRIVATE.ORDER, PRIVATE.BASE8), PRIVATE.IDENTITY)
+        self.assertEqual(PRIVATE.add(PRIVATE.BASE8, PRIVATE.multiply(PRIVATE.ORDER - 1, PRIVATE.BASE8)), PRIVATE.IDENTITY)
+
     def test_archive_and_status(self):
         self.assertEqual(MODULE.verify(), [])
 
@@ -72,6 +80,52 @@ class EvidenceTests(unittest.TestCase):
             new = {"artifacts": {"example": {"source_sha256": "b" * 64}}}
             with self.assertRaisesRegex(ValueError, "historical evidence conflict"):
                 ARCHIVE.protect_history(out, {}, new)
+
+    def test_m386b_round_table_detects_missing_and_reordered_rounds(self):
+        import json
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "RAILGUN"
+            shutil.copytree(MODULE.RAILGUN, root)
+            csv_path = root / "evidence/m386b-round-timings.csv"
+            lines = csv_path.read_text().splitlines()
+            lines[2], lines[3] = lines[3], lines[2]
+            csv_path.write_text("\n".join(lines) + "\n")
+            status = json.loads((root / "research-status.json").read_text())
+            index = json.loads((root / "evidence/index.json").read_text())
+            self.assertTrue(any("round count/order/uniqueness" in e for e in MODULE.check_m386b_detail(root, status, index["artifacts"])))
+
+    def test_m386b_round_table_detects_timing_and_transport_drift(self):
+        import json
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "RAILGUN"
+            shutil.copytree(MODULE.RAILGUN, root)
+            csv_path = root / "evidence/m386b-round-timings.csv"
+            data = csv_path.read_text().replace("0,full,8006.41,,1761,9", "0,full,8007.41,,1761,8")
+            csv_path.write_text(data)
+            status = json.loads((root / "research-status.json").read_text())
+            index = json.loads((root / "evidence/index.json").read_text())
+            errors = MODULE.check_m386b_detail(root, status, index["artifacts"])
+            self.assertTrue(any("round structure drift" in e for e in errors))
+            self.assertTrue(any("aggregate timing/transport drift" in e for e in errors))
+
+    def test_m386b_report_link_and_source_digest_binding(self):
+        import json
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "RAILGUN"
+            shutil.copytree(MODULE.RAILGUN, root)
+            status = json.loads((root / "research-status.json").read_text())
+            index = json.loads((root / "evidence/index.json").read_text())
+            index["artifacts"]["m386b-physical-log"]["source_sha256"] = "0" * 64
+            (root / "README.md").write_text("broken")
+            errors = MODULE.check_m386b_detail(root, status, index["artifacts"])
+            self.assertTrue(any("source/derivative digest binding" in e for e in errors))
+            self.assertTrue(any("report link missing" in e for e in errors))
 
 if __name__ == "__main__":
     unittest.main()

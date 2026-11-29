@@ -1,0 +1,17 @@
+{
+  "classification": "one complete physical signature on original JCOP4 development configuration",
+  "total_protocol_ms": 347412.56,
+  "commitment_ms": 3047.90,
+  "approval_ms": 65.37,
+  "challenge_begin_ms": 13706.50,
+  "round_compute_ms": 284601.71,
+  "record_upload_ms": 45780.25,
+  "rounds": 68,
+  "upload_apdus": 372,
+  "memory_before": {"persistent_free": 60800, "reset_free": 274, "deselect_free": 2896},
+  "memory_after": {"persistent_free": 60800, "reset_free": 274, "deselect_free": 2896},
+  "negative_rounds": [0, 4, 67],
+  "invalid_record_sw": "6A80",
+  "revoked_session_sw": "6985",
+  "timing_acceptance": "correctness mandatory; timing is a comparison, not an equality threshold"
+}

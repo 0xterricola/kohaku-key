@@ -70,6 +70,8 @@ JCOP3 physical `one-two`: **65/65 rounds PASS**, **255.289453 s** host elapsed. 
 
 ## Complete JCOP4 physical signer history — M3.82 to M3.86
 
+The [M3.86b reproduction kit](../experiments/m386b-physical-signature/README.md) includes the exact archived CAP, public records, offline verifier, and gated host workflow; its source rebuild is review-required. The [M3.86b technical report](M3.86b-PHYSICAL-SIGNATURE.md) documents the complete measured protocol, all 68 round timings and the public evidence boundary.
+
 These are measured complete research signing protocols, distinct from JCOP3 Poseidon T3 public hashes and isolated primitive timings. Source and sanitized manifest hashes are in the [evidence index](../evidence/README.md).
 
 | Signer implementation / validation | Complete protocol | Poseidon compute | B9 initialization | Uploads | Evidence |

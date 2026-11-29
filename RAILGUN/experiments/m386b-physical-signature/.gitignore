@@ -1,0 +1,7 @@
+build/host-classes/
+build/generated/
+__pycache__/
+
+/simulator/
+
+/scripts/run-simulator.py

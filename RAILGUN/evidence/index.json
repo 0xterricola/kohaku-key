@@ -96,6 +96,18 @@
       "source_file": "m386b-batched-signature-zoi_fqdb/physical-signature.json",
       "source_sha256": "801acad737eddd1b58ae005f907d028051ab88897d5fc638ac311844cdcdb5ba"
     },
+    "m386b-physical-log": {
+      "public_file": "m386b-physical-log.txt",
+      "public_sha256": "c6cfc2f54cb11f01ae76b9b506c6e0c47d87c26f3799f5612641f2aecf933fab",
+      "source_file": "m386b-batched-signature-zoi_fqdb/physical-signature.log",
+      "source_sha256": "4109a0f090d5aef1e0a89712b3d374b507960e8e408cf66dfc194e54912cd1d1"
+    },
+    "m386b-round-timings": {
+      "public_file": "m386b-round-timings.csv",
+      "public_sha256": "34621f0ec650ed95c842f01511fc2d6ebb58e3e709dc19345f714ae4a4487497",
+      "source_file": "m386b-batched-signature-zoi_fqdb/physical-signature.json",
+      "source_sha256": "801acad737eddd1b58ae005f907d028051ab88897d5fc638ac311844cdcdb5ba"
+    },
     "m386c1": {
       "public_file": "m386c1.json",
       "public_sha256": "aa9004b56c5b63f896c691d0d71144f8c63137061eb0fb8ffe7bb8d53f088e80",

@@ -2,7 +2,7 @@
 
 Experimental BabyJubJub EdDSA-Poseidon signing and JavaCard arithmetic research. **The current physical signer is M3.85**, deployed and validated in M3.86. The latest complete physical signature took **347412.56 ms** (5 minutes 47.413 seconds) on the tested JCOP4 configuration. This is a research result, not production readiness or live RAILGUN transaction interoperability.
 
-The machine-readable [research status](research-status.json) is authoritative for milestone and deployment state. Read the [research history](docs/RESEARCH-HISTORY.md), [evidence index](evidence/README.md), [performance index](benchmarks/HARDWARE-LEADERBOARD.md), [security boundaries](docs/SECURITY.md), and [roadmap](docs/ROADMAP.md) for interpretation.
+The [portable M3.86b reproduction kit](experiments/m386b-physical-signature/README.md) provides the original CAP, authenticated public records, offline verifier, and gated development-card host workflow. Its source rebuild remains review-required. The [M3.86b complete physical signature technical report](benchmarks/M3.86b-PHYSICAL-SIGNATURE.md) gives the full protocol, all 68 round timings, evidence bindings and reproduction limits. The machine-readable [research status](research-status.json) is authoritative for milestone and deployment state. Read the [research history](docs/RESEARCH-HISTORY.md), [evidence index](evidence/README.md), [performance index](benchmarks/HARDWARE-LEADERBOARD.md), [security boundaries](docs/SECURITY.md), and [roadmap](docs/ROADMAP.md) for interpretation.
 
 ## Current measured signer
 

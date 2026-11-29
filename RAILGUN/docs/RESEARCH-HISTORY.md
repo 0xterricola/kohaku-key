@@ -42,6 +42,8 @@ M3.86a.3 retired the prior research signer generation, left one active signer ge
 
 M3.86b completed a physical signature in **347412.56 ms**: commitment 3047.90, approval 65.37, B9 13706.50, Poseidon computation 284601.71, uploads 45780.25 ms. It used 68 rounds and 372 uploads. Independent dense Poseidon and BabyJubJub equation references passed; wrong-message and duplicate-final-round cases rejected. Public key, memory and registry remained unchanged across the signing run; no spending-key export or broadcast occurred. Source manifest SHA-256: `801acad737eddd1b58ae005f907d028051ab88897d5fc638ac311844cdcdb5ba`.
 
+The [complete M3.86b technical report](../benchmarks/M3.86b-PHYSICAL-SIGNATURE.md) includes all measured round times, exact host timing boundaries, authenticated record format, source digests and public verification limits.
+
 M3.86c.1 physically corrupted correction terms at rounds 0, 4 and 67: 3/3 returned `6A80`. Nine continuation attempts returned `6985`; 71 valid prefix rounds and fresh-session recovery passed. Zero signatures completed in these negative tests. Public key, registry and memory were unchanged. The source SHA-256 is `e8eaff4827ba99937ba6264fb0cf6c83416724fabe34089779da16df5b433e45`. Status-word rejection does not prove physical memory erasure.
 
 ## M3.87a/b: compact corrections, offline only

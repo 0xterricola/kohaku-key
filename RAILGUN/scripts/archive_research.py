@@ -6,7 +6,9 @@ Source files are read, SHA-256 checked, and never modified. Output is confined
 to RAILGUN/evidence. No card or network APIs are imported.
 """
 import argparse
+import csv
 import hashlib
+import io
 import json
 import re
 from pathlib import Path
@@ -42,6 +44,8 @@ EXTERNAL = {
 # Pin every source, including verbatim public arithmetic files and filtered logs.
 # New milestones require an explicitly reviewed path and source digest here.
 EXTRA_SOURCE_SHA256 = {
+    "m386b-log": "4109a0f090d5aef1e0a89712b3d374b507960e8e408cf66dfc194e54912cd1d1",
+    "m386b-harness": "bb4808f69384181d64b08298e488576c8e0ba542f61cbd02db076ba8d28b4637",
     "m387g-samples": "f61334bac5289075425ba52d4ab92f7855d8d415bfb54c7d1361058b03e30e32",
     "reduction-contract": "e31269e8551931c173573caf0a81f9d1f6d043405ed784d3f39c6d2fea9668b5",
     "reduction-kernel": "77e977bb3fc43cc4d45134a58c8cd39936a3ee249c6f3527c6ffc0d0b02689bc",
@@ -120,6 +124,51 @@ def checked_source(path, expected, label):
         raise ValueError(f"source SHA-256 mismatch: {label}")
     return raw
 
+def m386b_derivatives(research):
+    """Return reviewed public timing derivatives and their original source hashes."""
+    base = research / "m386b-batched-signature-zoi_fqdb"
+    manifest_path = base / "physical-signature.json"
+    manifest_raw = checked_source(manifest_path, SOURCES["m386b"][1], "m386b")
+    obj = json.loads(manifest_raw)
+    log_path = base / "physical-signature.log"
+    log_raw = checked_source(log_path, EXTRA_SOURCE_SHA256["m386b-log"], "m386b-log")
+    checked_source(base / "host/PhysicalStreamingSignature.java", EXTRA_SOURCE_SHA256["m386b-harness"], "m386b-harness")
+    rounds = obj["round_times_ms"]
+    if len(rounds) != 68 or round(sum(rounds), 2) != obj["round_compute_ms"]:
+        raise ValueError("M3.86b round computation mismatch")
+    records = [(base / "round-records" / f"{i:02d}.bin").read_bytes() for i in range(68)]
+    expected_sizes = [1761 if i < 4 or i >= 64 else 961 for i in range(68)]
+    if [len(record) for record in records] != expected_sizes:
+        raise ValueError("M3.86b record size mismatch")
+    if hashlib.sha256(records[0]).hexdigest() != obj["record_root_sha256"] or any(
+        records[i][0] != i or records[i][-32:] != hashlib.sha256(records[i+1]).digest()
+        for i in range(67)
+    ) or records[67][0] != 67 or records[67][-32:] != bytes(32):
+        raise ValueError("M3.86b record chain mismatch")
+    if sum(expected_sizes) != obj["public_record_bytes"] or sum((n + 199) // 200 for n in expected_sizes) != obj["upload_apdus"]:
+        raise ValueError("M3.86b record transport mismatch")
+    csv_file = io.StringIO(newline="")
+    writer = csv.writer(csv_file, lineterminator="\n")
+    writer.writerow(("round", "classification", "compute_ms", "upload_ms", "record_bytes", "upload_apdus"))
+    for i, ms in enumerate(rounds):
+        writer.writerow((i, "full" if i < 4 or i >= 64 else "partial", f"{ms:.2f}", "", expected_sizes[i], (expected_sizes[i] + 199) // 200))
+    # The source log has no per-round upload latency or independent verification
+    # transcript. Only exact, reviewed status/timing lines are retained here.
+    pattern = re.compile(r"(?:SIGNER_SELECT_SW|AUTHENTICATED_SCV2|PRE_PIN_COMMIT_REJECTED_SW|MAIN_PIN_VERIFICATION_SW|PUBLIC_KEY_READ_SW|PROVISIONED_PUBLIC_KEY|SIGNATURE_ATTEMPT|NONCE_COMMITMENT_SW|COMMITMENT_MS|MESSAGE_APPROVAL_SW|APPROVAL_MS|CHALLENGE_BEGIN_B9|CHALLENGE_BEGIN_B9_SW|CHALLENGE_BEGIN_MS|ROUND_\d{2}(?:_MS)?|AUTHENTICATED_ROUNDS_COMPLETED|ROUND_UPLOAD_APDUS|TOTAL_UPLOAD_MS|TOTAL_ROUND_COMPUTE_MS|SIGNATURE_PROTOCOL_MS|DUPLICATE_FINAL_ROUND_REJECTED_SW|FINAL_PUBLIC_KEY_READ_SW|PUBLIC_KEY_UNCHANGED|PHYSICAL_SIGNATURE_RETURNED): (?:PASS|STARTED|[0-9]+(?:\.[0-9]+)?)")
+    lines = [line for line in log_raw.decode("utf-8").splitlines() if pattern.fullmatch(line)]
+    if len([line for line in lines if re.fullmatch(r"ROUND_\d{2}_MS: [0-9]+\.[0-9]+", line)]) != 68:
+        raise ValueError("M3.86b log round sequence incomplete")
+    for i, ms in enumerate(rounds):
+        if f"ROUND_{i:02d}_MS: {ms:.2f}" not in lines:
+            raise ValueError("M3.86b log/manifest round mismatch")
+    lines += ["# Manifest-only fields below; absent from the original physical log."]
+    for key in ("signature_equation_verified", "wrong_message_rejected", "physical_signature_verified", "spending_key_exports", "transaction_broadcast", "public_record_bytes", "record_root_sha256"):
+        lines.append(f"MANIFEST_{key.upper()}: {obj[key]}")
+    for boundary in ("before", "after"):
+        for key in ("persistent_free", "reset_free", "deselect_free"):
+            lines.append(f"MANIFEST_MEMORY_{boundary.upper()}_{key.upper()}: {obj['memory_'+boundary][key]}")
+    return csv_file.getvalue().encode(), ("\n".join(lines) + "\n").encode(), digest(manifest_raw), digest(log_raw)
+
 def protect_history(out, planned, index):
     """Refuse a changed historical label or public artifact before any write."""
     index_path = out / "index.json"
@@ -141,8 +190,23 @@ def protect_history(out, planned, index):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--research", type=Path, required=True)
-    ap.add_argument("--external", type=Path, required=True)
+    ap.add_argument("--external", type=Path)
+    ap.add_argument("--m386b-only", action="store_true", help="regenerate and compare M3.86b reviewed derivatives without external evidence")
     args = ap.parse_args()
+    if args.m386b_only:
+        csv_data, log_data, manifest_hash, log_hash = m386b_derivatives(args.research)
+        index = json.loads((OUT / "index.json").read_text(encoding="utf-8"))["artifacts"]
+        for label, filename, source_hash, data in (
+            ("m386b-round-timings", "m386b-round-timings.csv", manifest_hash, csv_data),
+            ("m386b-physical-log", "m386b-physical-log.txt", log_hash, log_data),
+        ):
+            entry = index[label]
+            if entry["source_sha256"] != source_hash or entry["public_sha256"] != digest(data) or (OUT / filename).read_bytes() != data:
+                raise ValueError(f"M3.86b derivative mismatch: {label}")
+        print("M3.86b reviewed derivatives reproduce byte-for-byte")
+        return
+    if args.external is None:
+        ap.error("--external is required except with --m386b-only")
     if OUT.is_symlink():
         raise ValueError("evidence directory is a symbolic link")
     OUT.mkdir(exist_ok=True)
@@ -168,6 +232,14 @@ def main():
         path = OUT / f"{label}.json"
         planned[path] = encoded_json(public)
         index["artifacts"][label] = {"source_file": relative, "source_sha256": source_hash, "public_file": path.name, "public_sha256": digest(planned[path])}
+    csv_data, log_data, manifest_hash, log_hash = m386b_derivatives(args.research)
+    for label, filename, source, source_hash, data in (
+        ("m386b-round-timings", "m386b-round-timings.csv", SOURCES["m386b"][0], manifest_hash, csv_data),
+        ("m386b-physical-log", "m386b-physical-log.txt", "m386b-batched-signature-zoi_fqdb/physical-signature.log", log_hash, log_data),
+    ):
+        path = OUT / filename
+        planned[path] = data
+        index["artifacts"][label] = {"source_file": source, "source_sha256": source_hash, "public_file": filename, "public_sha256": digest(data)}
     sample_source = args.research / "m387g-physical-reduction-sjp5yy1z/samples.jsonl"
     raw = checked_source(sample_source, EXTRA_SOURCE_SHA256["m387g-samples"], "m387g-samples")
     samples = [{k: s[k] for k in ("phase", "repetition", "input_index", "operation", "status_word", "response_match", "transmit_ms")} for s in (json.loads(line) for line in raw.splitlines())]

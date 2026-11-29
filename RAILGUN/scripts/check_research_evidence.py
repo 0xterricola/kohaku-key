@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Offline RAILGUN research evidence and documentation consistency check."""
 import hashlib
+import csv
+from decimal import Decimal
 import json
 import math
 import re
@@ -16,6 +18,102 @@ def load(path):
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def check_m386b_detail(root, status, artifacts):
+    errors = []
+    report_relative = "benchmarks/M3.86b-PHYSICAL-SIGNATURE.md"
+    if status.get("technical_report") != report_relative or status.get("milestones", {}).get("M3.86b") != "m386b":
+        errors.append("M3.86b canonical report/status drift")
+    report = (root / report_relative).read_text(encoding="utf-8") if (root / report_relative).is_file() else ""
+    csv_path = root / "evidence/m386b-round-timings.csv"
+    log_path = root / "evidence/m386b-physical-log.txt"
+    if not report or not csv_path.is_file() or not log_path.is_file():
+        return errors + ["M3.86b report or detail evidence missing"]
+    with csv_path.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    if len(rows) != 68 or [row.get("round") for row in rows] != [str(i) for i in range(68)]:
+        errors.append("M3.86b round count/order/uniqueness drift")
+        return errors
+    if set(rows[0]) != {"round", "classification", "compute_ms", "upload_ms", "record_bytes", "upload_apdus"}:
+        errors.append("M3.86b CSV schema drift")
+        return errors
+    for i, row in enumerate(rows):
+        full = i < 4 or i >= 64
+        size = 1761 if full else 961
+        if (row["classification"] != ("full" if full else "partial") or row["upload_ms"] != ""
+                or row["record_bytes"] != str(size) or row["upload_apdus"] != str((size + 199) // 200)):
+            errors.append(f"M3.86b round structure drift: {i}")
+    try:
+        times = [Decimal(row["compute_ms"]) for row in rows]
+    except Exception:
+        return errors + ["M3.86b compute timing parse drift"]
+    manifest = load(root / "evidence/m386b.json")
+    if sum(times) != Decimal(str(manifest["round_compute_ms"])) or sum(int(row["record_bytes"]) for row in rows) != manifest["public_record_bytes"] or sum(int(row["upload_apdus"]) for row in rows) != manifest["upload_apdus"]:
+        errors.append("M3.86b aggregate timing/transport drift")
+    log = log_path.read_text(encoding="utf-8")
+    log_rounds = re.findall(r"^ROUND_(\d{2})_MS: (\d+\.\d{2})$", log, re.M)
+    if log_rounds != [(f"{i:02d}", f"{time:.2f}") for i, time in enumerate(times)]:
+        errors.append("M3.86b physical log/CSV timing drift")
+    report_rows = re.findall(r"^\| (\d{1,2}) \| (full|partial) \| (\d+\.\d{2}) \| — \| (\d+) \| (\d+) \|$", report, re.M)
+    if report_rows != [(str(i), row["classification"], row["compute_ms"], row["record_bytes"], row["upload_apdus"]) for i, row in enumerate(rows)]:
+        errors.append("M3.86b report round table drift")
+    source_pins = {"m386b-round-timings": "801acad737eddd1b58ae005f907d028051ab88897d5fc638ac311844cdcdb5ba", "m386b-physical-log": "4109a0f090d5aef1e0a89712b3d374b507960e8e408cf66dfc194e54912cd1d1"}
+    for label, source in source_pins.items():
+        entry = artifacts.get(label, {})
+        path = root / "evidence" / entry.get("public_file", "missing")
+        if entry.get("source_sha256") != source or not path.is_file() or entry.get("public_sha256") != sha(path):
+            errors.append(f"{label}: source/derivative digest binding drift")
+    for page, link in {"README.md": "benchmarks/M3.86b-PHYSICAL-SIGNATURE.md", "benchmarks/RESULTS.md": "M3.86b-PHYSICAL-SIGNATURE.md", "docs/RESEARCH-HISTORY.md": "../benchmarks/M3.86b-PHYSICAL-SIGNATURE.md", "evidence/README.md": "../benchmarks/M3.86b-PHYSICAL-SIGNATURE.md"}.items():
+        if link not in (root / page).read_text(encoding="utf-8"):
+            errors.append(f"M3.86b report link missing: {page}")
+    if (Decimal(str(manifest["total_signature_protocol_ms"])) - sum(Decimal(str(manifest[k])) for k in ("commitment_ms", "approval_ms", "challenge_begin_ms", "round_compute_ms", "round_upload_ms"))) != Decimal("210.83"):
+        errors.append("M3.86b protocol remainder drift")
+    return errors
+
+def check_m386b_kit(root, status):
+    errors = []
+    relative = "experiments/m386b-physical-signature/README.md"
+    if status.get("m386b_reproduction_kit") != relative or status.get("m386b_external_reproduction") != "source_cap_components_verified_locally_external_dependencies_and_second_card_unverified":
+        errors.append("M3.86b reproduction status drift")
+    reconstruction = status.get("m386b_source_reconstruction", {})
+    if (
+        reconstruction.get("local_build_verified") is not True
+        or reconstruction.get("native_classes_identical") != 15
+        or reconstruction.get("cap_components_identical") != 10
+        or reconstruction.get("second_card_physical_reproduction_verified") is not False
+    ):
+        errors.append("M3.86b source reconstruction status drift")
+    kit = root / "experiments/m386b-physical-signature"
+    sums = kit / "SHA256SUMS"
+    if not sums.is_file():
+        return errors + ["M3.86b kit SHA256SUMS missing"]
+    listed = set()
+    for line in sums.read_text().splitlines():
+        digest, name = line.split(None, 1)
+        name = name.strip()
+        listed.add(name)
+        path = kit / name
+        if not path.is_file() or sha(path) != digest:
+            errors.append(f"M3.86b kit digest mismatch: {name}")
+    required = {"build/original-m385.cap", "fixtures/record-hashes.json", "scripts/verify.py", "scripts/verify-cap.py", "host/PhysicalStreamingSignature.java"}
+    required.update(f"fixtures/round-records/{i:02d}.bin" for i in range(68))
+    required.add("expected/source-rebuild.json")
+    required.add("card/recovery-inventory.json")
+    required.add("scripts/rebuild-card.py")
+    required.update(
+        "card/source/" + row["class"] + ".java"
+        for row in json.loads(
+            (kit / "card/recovery-inventory.json").read_text()
+        )["classes"]
+    )
+    if not required <= listed:
+        errors.append("M3.86b kit required files not pinned")
+    for page, link in {"README.md": relative, "benchmarks/RESULTS.md": "../"+relative,
+                       "benchmarks/M3.86b-PHYSICAL-SIGNATURE.md": "../"+relative}.items():
+        if link not in (root / page).read_text():
+            errors.append(f"M3.86b kit link missing: {page}")
+    return errors
+
 
 def verify(root=RAILGUN):
     errors = []
@@ -35,6 +133,8 @@ def verify(root=RAILGUN):
         "m385d": "25283856b37bb9e5d73c450f73ea4ec8e1637238feb3137362ed5503a6d98a33",
         "m386a3": "aef9d2e6af8f820a022655dc05e5d20f66f0d807e2028baf866e4b3062ef2e69",
         "m386b": "801acad737eddd1b58ae005f907d028051ab88897d5fc638ac311844cdcdb5ba",
+        "m386b-round-timings": "801acad737eddd1b58ae005f907d028051ab88897d5fc638ac311844cdcdb5ba",
+        "m386b-physical-log": "4109a0f090d5aef1e0a89712b3d374b507960e8e408cf66dfc194e54912cd1d1",
         "m386c1": "e8eaff4827ba99937ba6264fb0cf6c83416724fabe34089779da16df5b433e45",
         "m387a": "012a2e09d0c0f215d984053e7ab2bc0770b82bb70fcfdeaccb1488cbd4c08edf",
         "m387b": "96cd37a3fb745904b962f5d067f776ffb1df7bbd791c88d8ecafc333935a1b1b",
@@ -87,6 +187,8 @@ def verify(root=RAILGUN):
         errors.append("milestone evidence mapping drift")
     if missing_artifacts:
         return errors
+    errors.extend(check_m386b_detail(root, status, artifacts))
+    errors.extend(check_m386b_kit(root, status))
     if sha(root / "evidence/m386b.json") != artifacts["m386b"]["public_sha256"]:
         errors.append("current signer evidence hash drift")
     a = load(root / "evidence/m382h.json"); b = load(root / "evidence/m384b.json"); c = load(root / "evidence/m386b.json")

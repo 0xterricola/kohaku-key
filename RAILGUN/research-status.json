@@ -5,6 +5,7 @@
   "latest_signer_validation": "M3.86c.1",
   "latest_experiment": "M3.87g",
   "verified_signing_latency_ms": 347412.56,
+  "technical_report": "benchmarks/M3.86b-PHYSICAL-SIGNATURE.md",
   "signer_cap_sha256": "883c20ecc9b2408d0c4539b2ac6c48b5ad8c30e248e3923cb149677ff313805a",
   "compact_corrections": "validated_offline_not_deployed",
   "barrett": "rejected_physical_performance",
@@ -40,5 +41,20 @@
     "Side-channel resistance",
     "Fault-injection resistance",
     "Independent security review"
-  ]
+  ],
+  "m386b_reproduction_kit": "experiments/m386b-physical-signature/README.md",
+  "m386b_external_reproduction": "source_cap_components_verified_locally_external_dependencies_and_second_card_unverified",
+  "m386b_source_reconstruction": {
+    "local_build_verified": true,
+    "native_classes_identical": 15,
+    "cap_components_identical": 10,
+    "cap_component_bytes": 29514,
+    "cap_archive_identical": false,
+    "jdk": "Temurin 17.0.21.1+2",
+    "javacard_target": "3.0.4",
+    "external_dependency_acquisition_verified": false,
+    "portable_encrypted_simulator_verified": false,
+    "second_card_physical_reproduction_verified": false
+  },
+  "m386b_source_rebuild_evidence": "experiments/m386b-physical-signature/expected/source-rebuild.json"
 }
