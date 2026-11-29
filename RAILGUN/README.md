@@ -48,3 +48,17 @@ Mikkoph (bitgamma), an external Keycard developer, reported JCOP4 `setK((short)1
 ## Offline reproduction
 
 Run the [developer setup](DEVELOPER-SETUP.md) commands and [evidence validator](scripts/check_research_evidence.py). The [archive workflow](evidence/README.md) explains source and sanitized derivative SHA-256 values. This repository contains public research artifacts only. No wallet credentials, unique card certificates, or physical card access is required for offline validation.
+
+### Public checkout reproduction
+
+M3.86b was reproduced from the public GitHub checkout
+on the existing JCOP4 signer in **347616.82 ms**.
+
+The original fastest verified benchmark remains
+**347412.56 ms**.
+
+See the [reproduction kit](experiments/m386b-physical-signature/README.md)
+and [public reproduction evidence](experiments/m386b-physical-signature/expected/public-reproduction.json).
+
+Fresh installation and independent second-card execution
+remain unverified.

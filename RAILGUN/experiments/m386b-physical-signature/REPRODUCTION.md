@@ -90,10 +90,28 @@ HARDWARE_AUTHORIZATION=keygen ./scripts/hardware.sh --operation keygen
 
 ## 5. Complete signature and independent verification
 
+The commands below use the macOS BSD `script` utility to
+allocate a real terminal for Java's interactive PIN prompt.
+This exact PTY workflow was validated on 2026-11-29.
+
+Do not pipe the Java process directly to `tee` if that
+prevents access to `System.console()`. On other operating
+systems, use an equivalent platform-specific PTY capture
+mechanism. That alternative has not been tested here.
+
+Enter the PIN only at the harness prompt. Never supply
+it through a command argument, environment variable or
+redirected input file. Keep both terminal transcripts
+private. Stop if the exit-marker check fails; do not
+automatically retry the signing operation.
+
 Choose a canonical 32-byte big-endian field message before signing. Use the supplied development message or replace `RUN_DIR/message.bin` with your own public test element `< Fr`. The harness verifies the selected Ident certificate against your fresh local public certificate, opens SCv2, prompts for the main PIN, reads public B1, then times B2 nonce commitment, BB approval, B9 challenge initialization, 372 B8 chunks, and 68 B7 rounds. It requires B7's duplicate final call to return `6985`, checks the public key again, and writes the fresh commitment and scalar to the private run directory. It never signs or broadcasts a transaction.
 
 ```sh
-HARDWARE_AUTHORIZATION=sign ./scripts/hardware.sh --operation sign | tee "$RUN_DIR/sign.log"
+umask 077
+/usr/bin/script -q "$RUN_DIR/sign.tty.log" /bin/bash -c 'export HARDWARE_AUTHORIZATION=sign; ./scripts/hardware.sh --operation sign; rc=$?; printf "\nSIGN_HARNESS_EXIT: %s\n" "$rc"; exit "$rc"' </dev/tty >/dev/tty
+python3 -c 'from pathlib import Path; import sys,re; p=Path(sys.argv[1]); s=(p/"sign.tty.log").read_bytes().decode("utf-8",errors="replace"); s=re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]","",s).replace("\r\n","\n").replace("\r","\n"); (p/"sign.log").write_text(s)' "$RUN_DIR"
+grep -qx 'SIGN_HARNESS_EXIT: 0' "$RUN_DIR/sign.log"
 python3 scripts/verify.py --result "$RUN_DIR" | tee "$RUN_DIR/verify.log"
 # Save your card-manager memory snapshots as JSON with persistent_free, reset_free, deselect_free.
 python3 scripts/benchmark.py "$RUN_DIR/sign.log" --verification-logs "$RUN_DIR/verify.log" --memory-before "$RUN_DIR/memory-before.json" --memory-after "$RUN_DIR/memory-after.json" --output "$RUN_DIR/timings.json"

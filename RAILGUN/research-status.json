@@ -56,5 +56,17 @@
     "portable_encrypted_simulator_verified": false,
     "second_card_physical_reproduction_verified": false
   },
-  "m386b_source_rebuild_evidence": "experiments/m386b-physical-signature/expected/source-rebuild.json"
+  "m386b_source_rebuild_evidence": "experiments/m386b-physical-signature/expected/source-rebuild.json",
+  "m386b_public_checkout_reproduction": {
+    "verified": true,
+    "same_card": true,
+    "published_checkout_commit": "80a3d1f982968f997c2179be77a75561c9b4822f",
+    "protocol_ms": 347616.82,
+    "independent_signature_verification": true,
+    "memory_unchanged": true,
+    "fresh_dependency_acquisition_verified": false,
+    "fresh_installation_verified": false,
+    "second_card_verified": false,
+    "evidence": "experiments/m386b-physical-signature/expected/public-reproduction.json"
+  }
 }

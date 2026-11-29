@@ -27,3 +27,24 @@ See [REPRODUCTION.md](REPRODUCTION.md) for the complete sequence, [DEPENDENCIES.
 The **M3.85** implementation remains the current physical signer. **M3.87g** remains the latest completed research experiment. The original measured M3.86b protocol was 347412.56 ms; the number is a comparison baseline, not a pass threshold.
 
 The unfinished simulator port is not included in this public reproduction kit.
+
+## Validated public checkout reproduction
+
+On 2026-11-29, this published implementation was cloned
+over HTTPS, rebuilt and executed on the existing JCOP4
+research signer using the public message 42.
+
+The reproduced complete signing protocol took
+**347616.82 ms**, compared with the original
+**347412.56 ms** benchmark.
+
+The independent signature verifier, benchmark parser,
+all 68 rounds and 372 uploads, and memory preservation
+checks passed.
+
+See [public reproduction evidence](expected/public-reproduction.json).
+
+The reproduction used existing pinned dependencies and
+an already provisioned card. Fresh dependency acquisition,
+fresh installation and second-card execution remain
+unverified.
