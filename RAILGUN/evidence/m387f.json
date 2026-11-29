@@ -1,0 +1,12 @@
+{
+  "barrett_candidate_manifest_sha256": "6700bcbc2497270e01313d47f200eee439c7373429909e4f6843c11297f8f0bb",
+  "baseline_cap_sha256": "883c20ecc9b2408d0c4539b2ac6c48b5ad8c30e248e3923cb149677ff313805a",
+  "cap_component_bytes": 2542,
+  "cap_sha256": "54c9cce4b94dca585db292c5d9a0bbe3c4938e3030cb703a1d2cb5c45b4be3c9",
+  "deployed": false,
+  "physical_fixture_cases": 24,
+  "physical_signature_manifest_sha256": "801acad737eddd1b58ae005f907d028051ab88897d5fc638ac311844cdcdb5ba",
+  "public_constant_bytes": 65,
+  "transient_deselect_bytes": 64,
+  "verified_extracted_kernel_reductions": 2448
+}

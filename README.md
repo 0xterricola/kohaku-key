@@ -12,7 +12,7 @@ Privacy Pools, or RAILGUN.
 | Project | Scope |
 | --- | --- |
 | [Privacy Pools V1](privacy-pools-v1/README.md) | V1–V4 Keycard signing, deterministic credential recovery, Shell QR integration, Sepolia demonstrations, and security limitations |
-| [RAILGUN](RAILGUN/README.md) | JCOP3 BabyJubJub, PACE-GM, BN254/Poseidon investigations, and cross-generation hardware benchmarking |
+| [RAILGUN](RAILGUN/README.md) | M3.85 complete physical research signer, JCOP3/JCOP4 arithmetic history, evidence archive, and security limits |
 
 ## Upstream contributions
 
@@ -42,6 +42,10 @@ for that experimental Shell integration in its present architecture.
 
 ## RAILGUN hardware testing
 
+- [Current research status](RAILGUN/research-status.json)
+- [Research chronology](RAILGUN/docs/RESEARCH-HISTORY.md)
+- [Public evidence archive](RAILGUN/evidence/README.md)
+- [Offline evidence validator](RAILGUN/scripts/check_research_evidence.py)
 - [Physical benchmark results](RAILGUN/benchmarks/RESULTS.md)
 - [JCOP3 vs. JCOP4 comparison](RAILGUN/benchmarks/JCOP3-VS-JCOP4.md)
 - [Independent JCOP4 results](RAILGUN/benchmarks/JCOP4-2026-11-19.md)

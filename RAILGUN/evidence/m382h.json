@@ -1,0 +1,18 @@
+{
+  "approval_ms": 65.91,
+  "authenticated_rounds": 68,
+  "cap_sha256": "d21e235661d0dd9364797961a9c0ce9fc7f93635010f39ac2aca08ae7bf8ee5c",
+  "challenge_begin_ms": 186588.55,
+  "commitment_ms": 3042.59,
+  "duplicate_final_round_rejected": true,
+  "physical_signature_verified": true,
+  "public_record_bytes": 45636,
+  "round_compute_ms": 507673.59,
+  "round_upload_ms": 29081.28,
+  "signature_equation_verified": true,
+  "spending_key_exports": 0,
+  "total_signature_protocol_ms": 726647.18,
+  "transaction_broadcast": false,
+  "upload_apdus": 236,
+  "wrong_message_rejected": true
+}

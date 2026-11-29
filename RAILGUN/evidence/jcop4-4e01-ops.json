@@ -1,0 +1,252 @@
+{
+  "cap_sha256": "54d3fca1e99e47ecf2c3be2127e678f9fcdf3dac8b83de7bd70c35a4360cb38c",
+  "installation": false,
+  "mode": "physical-public-native-ec-probe",
+  "operations": {
+    "noop": {
+      "attempts": 10,
+      "expected_bytes": 1,
+      "max_ms": 4.013,
+      "median_ms": 3.874,
+      "min_ms": 3.815,
+      "successes": 10
+    },
+    "pace_add_0": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 150.912,
+      "median_ms": 149.184,
+      "min_ms": 149.011,
+      "successes": 10
+    },
+    "pace_add_1": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 151.817,
+      "median_ms": 149.253,
+      "min_ms": 148.702,
+      "successes": 10
+    },
+    "pace_add_2": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 150.619,
+      "median_ms": 149.239,
+      "min_ms": 148.908,
+      "successes": 10
+    },
+    "pace_add_3": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 150.507,
+      "median_ms": 149.153,
+      "min_ms": 148.753,
+      "successes": 10
+    },
+    "pace_add_4": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 150.001,
+      "median_ms": 149.081,
+      "min_ms": 148.94,
+      "successes": 10
+    },
+    "pace_add_5": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 149.803,
+      "median_ms": 149.147,
+      "min_ms": 148.969,
+      "successes": 10
+    },
+    "pace_add_6": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 151.484,
+      "median_ms": 149.163,
+      "min_ms": 148.944,
+      "successes": 10
+    },
+    "pace_add_7": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 151.693,
+      "median_ms": 149.055,
+      "min_ms": 148.822,
+      "successes": 10
+    },
+    "pace_add_8": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 150.379,
+      "median_ms": 149.354,
+      "min_ms": 148.864,
+      "successes": 10
+    },
+    "pace_add_9": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 152.601,
+      "median_ms": 149.012,
+      "min_ms": 148.811,
+      "successes": 10
+    },
+    "plain_2b": {
+      "attempts": 10,
+      "expected_bytes": 32,
+      "max_ms": 79.183,
+      "median_ms": 78.718,
+      "min_ms": 78.54,
+      "successes": 10
+    },
+    "plain_3b": {
+      "attempts": 10,
+      "expected_bytes": 32,
+      "max_ms": 78.851,
+      "median_ms": 78.624,
+      "min_ms": 78.469,
+      "successes": 10
+    },
+    "plain_wide_0": {
+      "attempts": 10,
+      "expected_bytes": 32,
+      "max_ms": 87.318,
+      "median_ms": 84.655,
+      "min_ms": 84.423,
+      "successes": 10
+    },
+    "plain_wide_1": {
+      "attempts": 10,
+      "expected_bytes": 32,
+      "max_ms": 85.587,
+      "median_ms": 84.566,
+      "min_ms": 84.417,
+      "successes": 10
+    },
+    "plain_wide_2": {
+      "attempts": 10,
+      "expected_bytes": 32,
+      "max_ms": 85.612,
+      "median_ms": 84.727,
+      "min_ms": 84.386,
+      "successes": 10
+    },
+    "plain_wide_3": {
+      "attempts": 10,
+      "expected_bytes": 32,
+      "max_ms": 84.959,
+      "median_ms": 84.668,
+      "min_ms": 84.419,
+      "successes": 10
+    },
+    "plain_wide_4": {
+      "attempts": 10,
+      "expected_bytes": 32,
+      "max_ms": 85.714,
+      "median_ms": 84.672,
+      "min_ms": 84.487,
+      "successes": 10
+    },
+    "plain_wide_5": {
+      "attempts": 10,
+      "expected_bytes": 32,
+      "max_ms": 85.673,
+      "median_ms": 84.668,
+      "min_ms": 84.477,
+      "successes": 10
+    },
+    "rsa_cube_1024": {
+      "attempts": 10,
+      "expected_bytes": 128,
+      "max_ms": 240.33,
+      "median_ms": 239.155,
+      "min_ms": 238.572,
+      "successes": 10
+    },
+    "rsa_init": {
+      "attempts": 10,
+      "expected_bytes": 1,
+      "max_ms": 4.894,
+      "median_ms": 4.176,
+      "min_ms": 4.05,
+      "successes": 10
+    },
+    "select_scalar_2": {
+      "attempts": 10,
+      "expected_bytes": 1,
+      "max_ms": 10.457,
+      "median_ms": 9.871,
+      "min_ms": 9.798,
+      "successes": 10
+    },
+    "select_scalar_3": {
+      "attempts": 10,
+      "expected_bytes": 1,
+      "max_ms": 10.319,
+      "median_ms": 9.888,
+      "min_ms": 9.826,
+      "successes": 10
+    },
+    "xy_bench_k": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 142.775,
+      "median_ms": 142.228,
+      "min_ms": 141.815,
+      "successes": 10
+    },
+    "xy_wide_0": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 145.441,
+      "median_ms": 142.128,
+      "min_ms": 141.735,
+      "successes": 10
+    },
+    "xy_wide_1": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 146.592,
+      "median_ms": 142.343,
+      "min_ms": 141.934,
+      "successes": 10
+    },
+    "xy_wide_2": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 143.171,
+      "median_ms": 142.025,
+      "min_ms": 141.783,
+      "successes": 10
+    },
+    "xy_wide_3": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 145.82,
+      "median_ms": 141.988,
+      "min_ms": 141.861,
+      "successes": 10
+    },
+    "xy_wide_4": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 142.289,
+      "median_ms": 142.041,
+      "min_ms": 141.912,
+      "successes": 10
+    },
+    "xy_wide_5": {
+      "attempts": 10,
+      "expected_bytes": 65,
+      "max_ms": 142.897,
+      "median_ms": 142.113,
+      "min_ms": 141.841,
+      "successes": 10
+    }
+  },
+  "operations_total": 30,
+  "operations_verified": 30,
+  "rounds": 10,
+  "status": "PASS",
+  "wallet_signing": false
+}

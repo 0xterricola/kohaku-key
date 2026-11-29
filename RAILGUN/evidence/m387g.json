@@ -1,0 +1,59 @@
+{
+  "barrett_adjusted_ms": 419.6305425,
+  "barrett_input_median_wins": 0,
+  "barrett_median_ms": 486.832125,
+  "barrett_paired_wins": 0,
+  "barrett_recommended": false,
+  "baseline_cap_sha256": "883c20ecc9b2408d0c4539b2ac6c48b5ad8c30e248e3923cb149677ff313805a",
+  "baseline_memory_restored": true,
+  "complete_signer_speedup_verified": false,
+  "estimated_408_reduction_savings_seconds": -21.434892204000008,
+  "fixture_sha256": "9fb6077a2affdf2c5978ea8eb09082dae5b2ef8d8f5f2ffedcc894f198423cc2",
+  "gross_physical_speedup": 0.8921949552938807,
+  "long_division_adjusted_ms": 367.1587075,
+  "long_division_median_ms": 434.34916599999997,
+  "measured_apdus": 216,
+  "median_paired_savings_ms": -52.53650050000002,
+  "memory": {
+    "AFTER_BENCHMARK": {
+      "deselect_free": 2896,
+      "persistent_free": 57860,
+      "reset_free": 274
+    },
+    "AFTER_PROBE_CLEANUP": {
+      "deselect_free": 2896,
+      "persistent_free": 60800,
+      "reset_free": 274
+    },
+    "AFTER_PROBE_CREATE": {
+      "deselect_free": 2896,
+      "persistent_free": 57860,
+      "reset_free": 274
+    },
+    "AFTER_PROBE_LOAD": {
+      "deselect_free": 2896,
+      "persistent_free": 58252,
+      "reset_free": 274
+    },
+    "BEFORE_PROBE": {
+      "deselect_free": 2896,
+      "persistent_free": 60800,
+      "reset_free": 274
+    }
+  },
+  "physical_inputs": 24,
+  "physical_reduction_execution_verified": true,
+  "physical_reduction_speedup_observed": false,
+  "probe_cleanup_verified": true,
+  "probe_manifest_sha256": "ff3e0be79db4ebdac98f30af099456075815e52926dc8f36b5467efd79bb7c10",
+  "protected_registry_preserved": true,
+  "repetitions": 3,
+  "samples_sha256": "f61334bac5289075425ba52d4ab92f7855d8d415bfb54c7d1361058b03e30e32",
+  "signer_apdus": 0,
+  "transport_adjusted_speedup": 0.874957064165557,
+  "transport_median_ms": 67.1629165,
+  "verified_barrett_reductions": 72,
+  "verified_legacy_reductions": 72,
+  "wallet_pin_operations": 0,
+  "warmup_apdus": 3
+}

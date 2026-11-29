@@ -1,4 +1,4 @@
-# Verified hardware performance index — 2026-11-23
+# Verified hardware performance index — updated 2026-11-29
 
 **Purpose:** one entry point for the fastest *measured, verified* research implementations. It is not a device-wide benchmark ranking, a security certification, or a signing throughput claim. Timing scopes differ; compare within the documented test method only.
 
@@ -24,8 +24,8 @@
 | PACE-GM public point addition | **`4D01` K=1 variant** | **150.046 ms** median, min 149.144, max 168.936 | 50/50 vectors exact, SW 9000 | PC/SC transmit; excludes SELECT/initialization |
 | RSA-1024 modular exponentiation, exponent 3 | `3C01` probe | **241.751 ms** median | 10/10 responses | **Not** comparable to JCOP3 BN254 exponent-2 squaring |
 | Full XY / PACE on original applets | `3701` / `3C01` | `6F02` | Failed as published | Requires provider-specific curve initialization investigation |
-| Original 4E K=1 compatibility variant | `4E01` | **Not measured** | Offline validated, physical test pending | Do not conflate with Mikkoph's tested `4D01` |
-| Complete BabyJubJub EdDSA-Poseidon signature | — | **Not demonstrated** | — | JCOP3 and JCOP4 both pending |
+| Repository 4E K=1 compatibility variant | `4E01` | **149.407 ms** PACE median; native XY about 142 ms | 50/50 PACE; 300/300 public operation APDUs | Separate November 25 contributor run; [evidence](JCOP4-2026-11-25.md) |
+| Complete BabyJubJub EdDSA-Poseidon signature | M3.85 signer / M3.86b validation | **347412.56 ms** | Independent equation and dense Poseidon checks | JCOP4 research card, complete protocol; [history](RESULTS.md) |
 
 Raw JCOP4 evidence and fingerprints: [independently supplied four JSON reports](jcop4-2026-11-19/README.md). Attribution: [Mikkoph's developer report](https://gist.github.com/bitgamma/18bed236b7073b8b951f26ba68e76515). The per-APDU JCOP3 PACE replay (222.923 ms) and JCOP4 K=1 PACE result (150.046 ms) both use PC/SC transmit; the ~1.486× ratio compares *different readers, hosts, applets, and cards*, not isolated chip speed. Do not mix these with JCOP3 warm CLI-inclusive latency.
 
@@ -33,6 +33,12 @@ Raw JCOP4 evidence and fingerprints: [independently supplied four JSON reports](
 
 - **Fastest** means fastest measured within the stated workload and timing scope; use the verified median for repeated trials, otherwise label single-run / reported measurements.
 - Distinguish `PASS` from `PARTIAL`, unsuccessful operations, simulator estimates and theoretical speedups.
-- No secret spending scalar, wallet PIN, production signatures, side-channel claim, or on-device approval was tested in the cited primitive benchmarks.
-- A fully working **two-phase COMMIT/RESPOND signing session** is now the primary goal. Preserve RSA-5 as a documented feasibility baseline, not the current signing critical path.
-- Recheck this index when physical `4E01` results or local JCOP4 cards become available.
+- The public-input primitive benchmarks do not test secret-key signing, production security, or trusted transaction approval. M3.86b is a separate complete physical research signature.
+- The M3.85 signer is the current complete physical baseline; M3.88 investigates native XY integration.
+- The external `4E01` result is recorded separately from the earlier `4D01` run. Recheck signer performance only after complete physical signatures on a new candidate.
+
+## Current complete physical signature — updated 2026-11-29
+
+The historical operation index above was written before complete signing existed. The current **measured complete physical signer** is M3.85, validated in M3.86b at **347412.56 ms**. M3.82h measured 726647.18 ms and M3.84b measured 553480.10 ms. These are JCOP4 research-card complete signing protocols, not the JCOP3 Poseidon T3 public-input hash benchmark above. See the [complete signer history](RESULTS.md), [research status](../research-status.json), and [M3.87g isolated physical reduction result](../docs/RESEARCH-HISTORY.md).
+
+The November 25 external `4E01` CAP result closed the earlier “physical test pending” item for that exact CAP: 50/50 PACE-GM vectors at 149.407 ms median and 300/300 public operation APDUs, including native XY around 142 ms. This is a [separate contributor result](JCOP4-2026-11-25.md) from November 19 `4D01`; it is not a complete signature or signer acceleration measurement. M3.87 compact corrections remain offline validated and Barrett was rejected for physical performance.

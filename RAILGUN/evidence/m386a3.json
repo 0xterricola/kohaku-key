@@ -1,0 +1,51 @@
+{
+  "candidate_manifest_sha256": "2f9cd740b18f2de930e9fe456a852d045166ae966a737e50afbe4b08ed004edf",
+  "cap_sha256": "883c20ecc9b2408d0c4539b2ac6c48b5ad8c30e248e3923cb149677ff313805a",
+  "identity_provisioned": true,
+  "key_persists_across_reselect": true,
+  "memory": {
+    "AFTER_CAP_LOAD": {
+      "deselect_free": 3824,
+      "persistent_free": 69328,
+      "reset_free": 2854
+    },
+    "AFTER_FULL_PROVISIONING": {
+      "deselect_free": 2896,
+      "persistent_free": 60800,
+      "reset_free": 274
+    },
+    "AFTER_IDENTITY_CREATE": {
+      "deselect_free": 2896,
+      "persistent_free": 61328,
+      "reset_free": 282
+    },
+    "AFTER_RETIREMENT": {
+      "deselect_free": 3824,
+      "persistent_free": 93416,
+      "reset_free": 2854
+    },
+    "AFTER_SIGNER_CREATE": {
+      "deselect_free": 2896,
+      "persistent_free": 61948,
+      "reset_free": 282
+    },
+    "BEFORE_RETIREMENT": {
+      "deselect_free": 2896,
+      "persistent_free": 62004,
+      "reset_free": 466
+    }
+  },
+  "physical_acceleration_verified": false,
+  "physical_constructor_memory_fit_verified": true,
+  "physical_round_execution_memory_fit_verified": false,
+  "physical_signature_verified": false,
+  "protected_registry_preserved": true,
+  "public_key_subgroup_verified": true,
+  "record_bytes": 71748,
+  "record_root_sha256": "4c565559a3d0eabd51c8223736152f94394c6df28225be50a8e1d255965381c7",
+  "retired_cap_sha256": "f8addbda9d63a6f39de8c9d1a76ee7ecdf1651063365b783d1a5a3f4397454ec",
+  "signer_initialized": true,
+  "single_active_signer_generation": true,
+  "spending_key_generated": true,
+  "upload_apdus": 372
+}

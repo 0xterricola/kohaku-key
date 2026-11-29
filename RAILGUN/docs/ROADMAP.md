@@ -1,31 +1,21 @@
-# RAILGUN hardware research — measured execution roadmap
+# RAILGUN research roadmap
 
-Updated: November 23, 2026. Independent research; no secure production signer is claimed.
+Updated November 29, 2026. The [canonical status](../research-status.json) records deployment state. The M3.85 signer is physically deployed and M3.86c.1 is its latest security regression. The latest experiment is M3.87g. No production readiness is claimed.
 
-## Priority 1 — Confirm JCOP4 compatibility while JCOP3 work continues
+## M3.88 — native XY integration investigation
 
-Completed: native BabyJubJub ECC and PACE-GM public-point verification on JCOP3. Independent JCOP4 `4D01` PACE-GM result 50/50 PASS at 150.046 ms median. Original JCOP4 applets failed PACE-GM/XY with `6F02`, localized to provider cofactor initialization. Four original JCOP4 JSON files have been imported with SHA-256 checks and author attribution.
+Inspect the current `RailgunEC` implementation first. The inspected M3.82d9 source (`RailgunEC.java` SHA-256 `9efbd911ef74f39fa9e3ca39578e77c98aa416ef8b3893f05b323383297f33e1`) uses two native X multiplications and arithmetic to reconstruct Y; it does not yet call the provider's native XY operation. The later M3.85 manifest changes the arithmetic and streaming classes, not `RailgunEC`. Benchmark a focused K=1 provider configuration and test whether direct XY can replace the reconstruction while preserving curve and subgroup validation, scalar boundary handling, and the exact signer output. The external contributor measured public-input native XY around 142 ms on a separate applet. That figure is only a feasibility input, not a signer speedup estimate.
 
-Pending: Mikkoph's physical check of locally built `4E00/4E01` (not the tested `4D01`), independent reproduction on newly arrived JCOP4 cards, transport-matched cross-generation measurements, and analysis of the security effects of provider-specific `K=1` use.
+Test key-object allocation: the contributor's JCOP4 setup rejected temporary EC key objects while a persistent key with temporary agreement worked. Record persistent and transient memory deltas, constructor behavior, reselect behavior, and failures. First validate mathematical equivalence and simulator behavior; then use a separately reviewed physical candidate and complete signing regression. Keep M3.85 until a materially better candidate passes.
 
-## Priority 2 — Two-phase BabyJubJub signing (current critical path)
+## Compact corrections
 
-Start with ZKNOX/keycard-sim's COMMIT/RESPOND design. Verify randomized EdDSA-Poseidon offline using synthetic keys, exact RAILGUN verifier behavior, nonce lifecycle, rejection and reset behavior, single-use sessions, challenge binding and ROS threat model. Then perform one carefully scoped physical JCOP3 signing experiment, with no valuable keys or funds. Replicate on JCOP4 when available. Card must never accept unsafe host-controlled challenges that permit nonce reuse or unauthorized signatures.
+M3.87a/b reduced correction constants from 64 to 32 bytes by taking them modulo `2p`, preserving parity and the value after exact halving. Mathematical and native simulator checks passed, with no extra transient arrays or RSA objects. This remains **validated offline, not deployed**. After M3.88 source review, combine it only behind authenticated-record, encrypted-session, negative-test, memory, and complete physical-signature gates. Measure upload savings rather than adopting the 8368.43 ms estimate as a result.
 
-**Exit:** verified full signatures and negative tests, with separately recorded PC/SC, host Poseidon, session setup and end-to-end latency. A demo does not prove security against a compromised host.
+## Security and interoperability gates
 
-## Priority 3 — Keycard Shell integration and progressive hardening
+Live RAILGUN transaction interoperability, trusted transaction authorization, side-channel resistance, fault-injection resistance, independent security review, and production readiness remain unverified. Review SCv2, key lifecycle and recovery, approval semantics, malicious-host behavior, nonce and session fault handling, and exact RAILGUN engine/circuit message encoding. The current physical signature verifies an experimental message, not a live transaction.
 
-Coordinate with Keycard product developers and RAILGUN researchers after JCOP4 feasibility. Separate research-only blind-signing over a host/phone from a hardened device approval flow with secure transaction intent verification. Define spending-key provisioning and recovery boundary: host software seeing key material during provisioning is distinct from key isolation during later signing. Do not claim fully isolated spending keys until provisioning is addressed.
+## Closed and preserved decisions
 
-## Paused track — On-card Poseidon arithmetic
-
-Validated JCOP3 Poseidon T3 7E RSA-5 at ~230.520 s reported across five vectors, 325/325 physical rounds; 7F Barrett at 255.289453 s for one vector, 65/65. Both documented; 7F slower by 10.65% against pinned `one-two` 7E record. This is **not** a practical on-card RAILGUN T6 signing-challenge implementation. Resume only with isolated profile evidence for a substantial gain or an architecture requirement that cannot be fulfilled by the trusted host/Shell boundary.
-
-## Reference evidence
-
-- [Hardware leaderboard](../benchmarks/HARDWARE-LEADERBOARD.md)
-- [JCOP4 raw evidence and hashes](../benchmarks/jcop4-2026-11-19/README.md)
-- [Poseidon T3 7E](../benchmarks/poseidon-t3-rsa5-7e-2026-11-21/README.md)
-- [Poseidon T3 7F](../benchmarks/poseidon-t3-rsa5-7f-2026-11-23/README.md)
-- [ZKNOX signing prototype](https://github.com/ZKNoxHQ/keycard-sim)
+M3.82 proved complete physical streaming signing. M3.83/M3.84 accelerated B9 with a verified public inverse witness. M3.85 introduced authenticated batched linear arithmetic and M3.86 deployed and validated it. M3.87g rejected Barrett for physical performance while preserving its mathematical and native research record. See the [chronology](RESEARCH-HISTORY.md), [leaderboard](../benchmarks/HARDWARE-LEADERBOARD.md), and [evidence index](../evidence/README.md).

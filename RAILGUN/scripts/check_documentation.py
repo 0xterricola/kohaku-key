@@ -30,10 +30,16 @@ def inventory(root, supplied=None):
     )
     if result.returncode != 0:
         raise RuntimeError("Git tracked-file inventory unavailable")
-    return {
+    tracked = {
         path.decode("utf-8")
         for path in result.stdout.split(b"\0") if path
     }
+    # New documentation and evidence files must resolve before they are staged.
+    tracked.update(
+        path.relative_to(root).as_posix()
+        for path in (root / "RAILGUN").rglob("*") if path.is_file()
+    )
+    return tracked
 
 
 def audit(root, tracked):

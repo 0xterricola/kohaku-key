@@ -104,9 +104,7 @@ execution. The separate hardware preflight tool supports only reader
 discovery and explicitly authorized applet SELECT.
 
 Physical APDU replay and response comparison were subsequently
-implemented as described in the M3.6b section below. Independent
-JCOP4 `4D01` results are archived; local `4E01` physical testing
-remains pending.
+implemented as described in the M3.6b section below. Independent JCOP4 `4D01` results are archived. The repository `4E01` CAP was subsequently physically tested by the contributor on November 25; see [results](../../benchmarks/JCOP4-2026-11-25.md).
 
 No wallet keys, installation, or reprovisioning are required.
 
@@ -176,8 +174,7 @@ handling without a physical card.
 
 The original published `3C01` applet's XY and PACE-GM paths failed
 on Mikkoph's JCOP4 setup with `6F02`; his separate K=1 `4D01`
-variant passed 50/50 PACE-GM samples. Our `4E01` remains untested
-on JCOP4, and JCOP4.5 compatibility remains unverified.
+variant passed 50/50 PACE-GM samples. The repository `4E01` subsequently passed 50/50 PACE samples and 300/300 public operation APDUs in a separate [November 25 run](../../benchmarks/JCOP4-2026-11-25.md). JCOP4.5 compatibility remains unverified.
 
 ## M3.7 offline trace reconciliation
 

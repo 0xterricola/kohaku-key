@@ -1,0 +1,1973 @@
+[
+  {
+    "input_index": 0,
+    "operation": "transport",
+    "phase": "warmup",
+    "repetition": -1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.316958
+  },
+  {
+    "input_index": 0,
+    "operation": "long_division",
+    "phase": "warmup",
+    "repetition": -1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.606125
+  },
+  {
+    "input_index": 0,
+    "operation": "barrett",
+    "phase": "warmup",
+    "repetition": -1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.806875
+  },
+  {
+    "input_index": 0,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.369542
+  },
+  {
+    "input_index": 0,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.318875
+  },
+  {
+    "input_index": 0,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.713459
+  },
+  {
+    "input_index": 1,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.320375
+  },
+  {
+    "input_index": 1,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.849
+  },
+  {
+    "input_index": 1,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 442.703417
+  },
+  {
+    "input_index": 2,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.803334
+  },
+  {
+    "input_index": 2,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.229542
+  },
+  {
+    "input_index": 2,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.5215
+  },
+  {
+    "input_index": 3,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.862084
+  },
+  {
+    "input_index": 3,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.660917
+  },
+  {
+    "input_index": 3,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.588792
+  },
+  {
+    "input_index": 4,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.850375
+  },
+  {
+    "input_index": 4,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.133583
+  },
+  {
+    "input_index": 4,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 433.727125
+  },
+  {
+    "input_index": 5,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.76675
+  },
+  {
+    "input_index": 5,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.961083
+  },
+  {
+    "input_index": 5,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.19625
+  },
+  {
+    "input_index": 6,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.365833
+  },
+  {
+    "input_index": 6,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.881625
+  },
+  {
+    "input_index": 6,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.769375
+  },
+  {
+    "input_index": 7,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.129208
+  },
+  {
+    "input_index": 7,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.720834
+  },
+  {
+    "input_index": 7,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 460.482709
+  },
+  {
+    "input_index": 8,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.071833
+  },
+  {
+    "input_index": 8,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.103916
+  },
+  {
+    "input_index": 8,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.648375
+  },
+  {
+    "input_index": 9,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.348458
+  },
+  {
+    "input_index": 9,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.931333
+  },
+  {
+    "input_index": 9,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.557208
+  },
+  {
+    "input_index": 10,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.913541
+  },
+  {
+    "input_index": 10,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.618959
+  },
+  {
+    "input_index": 10,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.1365
+  },
+  {
+    "input_index": 11,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.979292
+  },
+  {
+    "input_index": 11,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 442.781708
+  },
+  {
+    "input_index": 11,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.031291
+  },
+  {
+    "input_index": 12,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.093625
+  },
+  {
+    "input_index": 12,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 433.122
+  },
+  {
+    "input_index": 12,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.832708
+  },
+  {
+    "input_index": 13,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.230125
+  },
+  {
+    "input_index": 13,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.475583
+  },
+  {
+    "input_index": 13,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 414.754292
+  },
+  {
+    "input_index": 14,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 479.264708
+  },
+  {
+    "input_index": 14,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.4055
+  },
+  {
+    "input_index": 14,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.531541
+  },
+  {
+    "input_index": 15,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 442.832792
+  },
+  {
+    "input_index": 15,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.822584
+  },
+  {
+    "input_index": 15,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.153042
+  },
+  {
+    "input_index": 16,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.752
+  },
+  {
+    "input_index": 16,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.123208
+  },
+  {
+    "input_index": 16,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 460.904375
+  },
+  {
+    "input_index": 17,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.821416
+  },
+  {
+    "input_index": 17,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 416.142417
+  },
+  {
+    "input_index": 17,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.280083
+  },
+  {
+    "input_index": 18,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.2285
+  },
+  {
+    "input_index": 18,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 443.365
+  },
+  {
+    "input_index": 18,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.911666
+  },
+  {
+    "input_index": 19,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.493417
+  },
+  {
+    "input_index": 19,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.679416
+  },
+  {
+    "input_index": 19,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 443.132917
+  },
+  {
+    "input_index": 20,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 444.189666
+  },
+  {
+    "input_index": 20,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.344917
+  },
+  {
+    "input_index": 20,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.817458
+  },
+  {
+    "input_index": 21,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.649541
+  },
+  {
+    "input_index": 21,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.025833
+  },
+  {
+    "input_index": 21,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.426
+  },
+  {
+    "input_index": 22,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.945167
+  },
+  {
+    "input_index": 22,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.641709
+  },
+  {
+    "input_index": 22,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 433.529417
+  },
+  {
+    "input_index": 23,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.937417
+  },
+  {
+    "input_index": 23,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.644667
+  },
+  {
+    "input_index": 23,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 0,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.0735
+  },
+  {
+    "input_index": 0,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 66.99425
+  },
+  {
+    "input_index": 0,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.361666
+  },
+  {
+    "input_index": 0,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.525041
+  },
+  {
+    "input_index": 1,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 442.619083
+  },
+  {
+    "input_index": 1,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.053625
+  },
+  {
+    "input_index": 1,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.847792
+  },
+  {
+    "input_index": 2,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.71375
+  },
+  {
+    "input_index": 2,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.313125
+  },
+  {
+    "input_index": 2,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.703209
+  },
+  {
+    "input_index": 3,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.977542
+  },
+  {
+    "input_index": 3,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.186208
+  },
+  {
+    "input_index": 3,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 426.044
+  },
+  {
+    "input_index": 4,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.676167
+  },
+  {
+    "input_index": 4,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.250791
+  },
+  {
+    "input_index": 4,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.05125
+  },
+  {
+    "input_index": 5,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.088292
+  },
+  {
+    "input_index": 5,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.779958
+  },
+  {
+    "input_index": 5,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.824459
+  },
+  {
+    "input_index": 6,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.336167
+  },
+  {
+    "input_index": 6,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.838083
+  },
+  {
+    "input_index": 6,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.985208
+  },
+  {
+    "input_index": 7,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 460.327667
+  },
+  {
+    "input_index": 7,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.239791
+  },
+  {
+    "input_index": 7,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.748666
+  },
+  {
+    "input_index": 8,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.168792
+  },
+  {
+    "input_index": 8,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.729333
+  },
+  {
+    "input_index": 8,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.28
+  },
+  {
+    "input_index": 9,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.880208
+  },
+  {
+    "input_index": 9,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.050208
+  },
+  {
+    "input_index": 9,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.166625
+  },
+  {
+    "input_index": 10,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.847792
+  },
+  {
+    "input_index": 10,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.138833
+  },
+  {
+    "input_index": 10,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.020959
+  },
+  {
+    "input_index": 11,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 66.95675
+  },
+  {
+    "input_index": 11,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 442.216917
+  },
+  {
+    "input_index": 11,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.801667
+  },
+  {
+    "input_index": 12,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.282916
+  },
+  {
+    "input_index": 12,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.721459
+  },
+  {
+    "input_index": 12,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 433.423958
+  },
+  {
+    "input_index": 13,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 414.783959
+  },
+  {
+    "input_index": 13,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.012542
+  },
+  {
+    "input_index": 13,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.756625
+  },
+  {
+    "input_index": 14,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 479.505125
+  },
+  {
+    "input_index": 14,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.832959
+  },
+  {
+    "input_index": 14,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.027625
+  },
+  {
+    "input_index": 15,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.796291
+  },
+  {
+    "input_index": 15,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.103542
+  },
+  {
+    "input_index": 15,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 442.76925
+  },
+  {
+    "input_index": 16,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.037375
+  },
+  {
+    "input_index": 16,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 460.982334
+  },
+  {
+    "input_index": 16,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 66.972334
+  },
+  {
+    "input_index": 17,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 66.912333
+  },
+  {
+    "input_index": 17,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 416.243667
+  },
+  {
+    "input_index": 17,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.059083
+  },
+  {
+    "input_index": 18,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.12575
+  },
+  {
+    "input_index": 18,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.597917
+  },
+  {
+    "input_index": 18,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 443.501583
+  },
+  {
+    "input_index": 19,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 443.186167
+  },
+  {
+    "input_index": 19,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.028667
+  },
+  {
+    "input_index": 19,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.807084
+  },
+  {
+    "input_index": 20,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 444.064042
+  },
+  {
+    "input_index": 20,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.04975
+  },
+  {
+    "input_index": 20,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 66.96975
+  },
+  {
+    "input_index": 21,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.770791
+  },
+  {
+    "input_index": 21,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.148833
+  },
+  {
+    "input_index": 21,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.732458
+  },
+  {
+    "input_index": 22,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.013917
+  },
+  {
+    "input_index": 22,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 433.506958
+  },
+  {
+    "input_index": 22,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.11325
+  },
+  {
+    "input_index": 23,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.068458
+  },
+  {
+    "input_index": 23,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.447541
+  },
+  {
+    "input_index": 23,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 1,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.921167
+  },
+  {
+    "input_index": 0,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.67275
+  },
+  {
+    "input_index": 0,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 66.983166
+  },
+  {
+    "input_index": 0,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.615459
+  },
+  {
+    "input_index": 1,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 442.800292
+  },
+  {
+    "input_index": 1,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.125167
+  },
+  {
+    "input_index": 1,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.561583
+  },
+  {
+    "input_index": 2,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.082875
+  },
+  {
+    "input_index": 2,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.19225
+  },
+  {
+    "input_index": 2,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.751042
+  },
+  {
+    "input_index": 3,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.140875
+  },
+  {
+    "input_index": 3,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 426.595625
+  },
+  {
+    "input_index": 3,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.4555
+  },
+  {
+    "input_index": 4,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.316583
+  },
+  {
+    "input_index": 4,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.238
+  },
+  {
+    "input_index": 4,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.12425
+  },
+  {
+    "input_index": 5,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.367167
+  },
+  {
+    "input_index": 5,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.95575
+  },
+  {
+    "input_index": 5,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 426.1875
+  },
+  {
+    "input_index": 6,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.914166
+  },
+  {
+    "input_index": 6,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.162
+  },
+  {
+    "input_index": 6,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.772541
+  },
+  {
+    "input_index": 7,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 460.285125
+  },
+  {
+    "input_index": 7,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.026917
+  },
+  {
+    "input_index": 7,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.097917
+  },
+  {
+    "input_index": 8,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.714958
+  },
+  {
+    "input_index": 8,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.223125
+  },
+  {
+    "input_index": 8,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.229292
+  },
+  {
+    "input_index": 9,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.831542
+  },
+  {
+    "input_index": 9,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 425.336166
+  },
+  {
+    "input_index": 9,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.057208
+  },
+  {
+    "input_index": 10,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.286834
+  },
+  {
+    "input_index": 10,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.172375
+  },
+  {
+    "input_index": 10,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.100125
+  },
+  {
+    "input_index": 11,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.045917
+  },
+  {
+    "input_index": 11,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.556959
+  },
+  {
+    "input_index": 11,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 442.855584
+  },
+  {
+    "input_index": 12,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 433.398541
+  },
+  {
+    "input_index": 12,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.163833
+  },
+  {
+    "input_index": 12,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.974333
+  },
+  {
+    "input_index": 13,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 414.814125
+  },
+  {
+    "input_index": 13,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.88725
+  },
+  {
+    "input_index": 13,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.186333
+  },
+  {
+    "input_index": 14,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.761667
+  },
+  {
+    "input_index": 14,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.064708
+  },
+  {
+    "input_index": 14,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 479.134125
+  },
+  {
+    "input_index": 15,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.404917
+  },
+  {
+    "input_index": 15,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 442.859625
+  },
+  {
+    "input_index": 15,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.159417
+  },
+  {
+    "input_index": 16,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.409625
+  },
+  {
+    "input_index": 16,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 461.114167
+  },
+  {
+    "input_index": 16,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.809291
+  },
+  {
+    "input_index": 17,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.044
+  },
+  {
+    "input_index": 17,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.515
+  },
+  {
+    "input_index": 17,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 416.181791
+  },
+  {
+    "input_index": 18,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 443.546958
+  },
+  {
+    "input_index": 18,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.037833
+  },
+  {
+    "input_index": 18,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.829042
+  },
+  {
+    "input_index": 19,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 443.160959
+  },
+  {
+    "input_index": 19,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.080708
+  },
+  {
+    "input_index": 19,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.557417
+  },
+  {
+    "input_index": 20,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.053666
+  },
+  {
+    "input_index": 20,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.278542
+  },
+  {
+    "input_index": 20,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 443.901292
+  },
+  {
+    "input_index": 21,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.919125
+  },
+  {
+    "input_index": 21,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.538666
+  },
+  {
+    "input_index": 21,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.105667
+  },
+  {
+    "input_index": 22,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.201083
+  },
+  {
+    "input_index": 22,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 433.261
+  },
+  {
+    "input_index": 22,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 487.117583
+  },
+  {
+    "input_index": 23,
+    "operation": "transport",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 67.268625
+  },
+  {
+    "input_index": 23,
+    "operation": "barrett",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 486.75775
+  },
+  {
+    "input_index": 23,
+    "operation": "long_division",
+    "phase": "measured",
+    "repetition": 2,
+    "response_match": true,
+    "status_word": "9000",
+    "transmit_ms": 434.868292
+  }
+]

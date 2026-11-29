@@ -1,0 +1,27 @@
+{
+  "cap_sha256": "f8addbda9d63a6f39de8c9d1a76ee7ecdf1651063365b783d1a5a3f4397454ec",
+  "correct_witness_session_revocations": 10,
+  "fault_injection_resistance_verified": false,
+  "full_signature_attempts": 0,
+  "physical_witness_security_verified": true,
+  "provisioning_manifest_sha256": "fe01722c219633d6d4b1d796f39f8944e826a02bc4e4a1a092485cbbcc480f0c",
+  "public_key_unchanged": true,
+  "registry_unchanged": true,
+  "round_session_revocations": 10,
+  "side_channel_resistance_verified": false,
+  "spending_key_exports": 0,
+  "valid_accelerated_begin_verified": true,
+  "witness_negative_case_names": [
+    "DUPLICATE_WITNESS_BEGIN",
+    "EQUIVALENT_WITNESS",
+    "LONG_WITNESS",
+    "MUTATED_WITNESS",
+    "NONCANONICAL_WITNESS",
+    "SHORT_WITNESS",
+    "STALE_WITNESS",
+    "UNAPPROVED_WITNESS",
+    "WITNESS_MESSAGE_SUBSTITUTION",
+    "ZERO_WITNESS"
+  ],
+  "witness_negative_tests_passed": 10
+}

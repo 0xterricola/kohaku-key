@@ -10,6 +10,6 @@ versions, commands, measured results, negative tests, and limitations.
 Only validated and sanitized results should be promoted into the
 permanent applets, scripts, benchmarks, and vectors directories.
 
-Current: [physical benchmark runner](physical-benchmark-runner/README.md).
+Current status: [M3.85 signer, M3.86c.1 validation and M3.87g experiment](../research-status.json). The [chronology](../docs/RESEARCH-HISTORY.md) preserves failed and superseded approaches. The [physical benchmark runner](physical-benchmark-runner/README.md) is historical tooling; offline evidence checks are in [scripts](../scripts/README.md).
 
 [JCOP3 Poseidon RSA-5 physical benchmark](poseidon-t3-rsa5-jcop3-2026-11-21/README.md)

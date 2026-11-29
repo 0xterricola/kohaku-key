@@ -1,0 +1,366 @@
+{
+  "apdu_attempts": 50,
+  "exact_matches": 50,
+  "installation": false,
+  "max_transmit_ms": 171.768,
+  "median_transmit_ms": 149.407,
+  "min_transmit_ms": 148.836,
+  "mode": "physical-public-pace-vectors-k1-variant",
+  "rounds": 5,
+  "samples": [
+    {
+      "index": 0,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 171.768
+    },
+    {
+      "index": 1,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 148.962
+    },
+    {
+      "index": 2,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.232
+    },
+    {
+      "index": 3,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.176
+    },
+    {
+      "index": 4,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.086
+    },
+    {
+      "index": 5,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.37
+    },
+    {
+      "index": 6,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 150.168
+    },
+    {
+      "index": 7,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.11
+    },
+    {
+      "index": 8,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.606
+    },
+    {
+      "index": 9,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.514
+    },
+    {
+      "index": 0,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.558
+    },
+    {
+      "index": 1,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.335
+    },
+    {
+      "index": 2,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.079
+    },
+    {
+      "index": 3,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.531
+    },
+    {
+      "index": 4,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.743
+    },
+    {
+      "index": 5,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.372
+    },
+    {
+      "index": 6,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.409
+    },
+    {
+      "index": 7,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.248
+    },
+    {
+      "index": 8,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 152.712
+    },
+    {
+      "index": 9,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.452
+    },
+    {
+      "index": 0,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.279
+    },
+    {
+      "index": 1,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 150.057
+    },
+    {
+      "index": 2,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.251
+    },
+    {
+      "index": 3,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.641
+    },
+    {
+      "index": 4,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 152.104
+    },
+    {
+      "index": 5,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 151.676
+    },
+    {
+      "index": 6,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.059
+    },
+    {
+      "index": 7,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.328
+    },
+    {
+      "index": 8,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.405
+    },
+    {
+      "index": 9,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 150.229
+    },
+    {
+      "index": 0,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.226
+    },
+    {
+      "index": 1,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 148.927
+    },
+    {
+      "index": 2,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.07
+    },
+    {
+      "index": 3,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.196
+    },
+    {
+      "index": 4,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.435
+    },
+    {
+      "index": 5,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.803
+    },
+    {
+      "index": 6,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.907
+    },
+    {
+      "index": 7,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.45
+    },
+    {
+      "index": 8,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.982
+    },
+    {
+      "index": 9,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.341
+    },
+    {
+      "index": 0,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.896
+    },
+    {
+      "index": 1,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 148.836
+    },
+    {
+      "index": 2,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 150.512
+    },
+    {
+      "index": 3,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.179
+    },
+    {
+      "index": 4,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.09
+    },
+    {
+      "index": 5,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.209
+    },
+    {
+      "index": 6,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.828
+    },
+    {
+      "index": 7,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.505
+    },
+    {
+      "index": 8,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.22
+    },
+    {
+      "index": 9,
+      "response_bytes": 65,
+      "response_match": true,
+      "status_word": "9000",
+      "transmit_ms": 149.92
+    }
+  ],
+  "stage_initialized_by_this_run": false,
+  "status": "PASS",
+  "vectors": 10,
+  "wallet_signing": false
+}

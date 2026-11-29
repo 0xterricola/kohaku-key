@@ -1,5 +1,7 @@
 # RAILGUN cryptography on Keycard Shell: an engineering study guide
 
+> Historical Shell firmware study, inspected November 11, 2026. Statements about the inspected PR lacking an on-device RAILGUN signer describe that PR, not the later JCOP4 M3.85 research signer. Current state: [research status](../research-status.json) and [chronology](RESEARCH-HISTORY.md).
+
 **Source snapshot:** `keycard-shell-railgun-upstream`, `research/railgun-upstream-v1`, commit `e9cccc7d354727d2d4675f10d4386e0d74c5e664`; compare the RAILGUN commit sequence after common ancestor `7e38e45` with `upstream/master`. **Research context:** `kohaku-key` at `710beec` when this guide was prepared. **Status:** experimental computation and diagnostics, with no physical Shell results in the material inspected and no secure RAILGUN wallet implementation.
 
 **Snapshot boundary:** this guide analyzes a specific Keycard Shell branch

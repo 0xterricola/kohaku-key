@@ -1,0 +1,16 @@
+{
+  "baseline_cap_sha256": "883c20ecc9b2408d0c4539b2ac6c48b5ad8c30e248e3923cb149677ff313805a",
+  "byte_products_per_reduction": 1649,
+  "compact_native_manifest_sha256": "96cd37a3fb745904b962f5d067f776ffb1df7bbd791c88d8ecafc333935a1b1b",
+  "deployed": false,
+  "fixed_final_subtraction_passes": 2,
+  "physical_signature_manifest_sha256": "801acad737eddd1b58ae005f907d028051ab88897d5fc638ac311844cdcdb5ba",
+  "physical_speedup_verified": false,
+  "rsa2_calls_per_hash": 1356,
+  "rsa5_calls_per_hash": 108,
+  "total_verified_reductions": 18743,
+  "verified_boundary_cases": 1599,
+  "verified_linear_rows": 15096,
+  "verified_random_wide_inputs": 2048,
+  "verified_round_checkpoints": 2516
+}

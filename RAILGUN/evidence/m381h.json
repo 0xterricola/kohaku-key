@@ -1,0 +1,13 @@
+{
+  "cap_sha256": "12fc18362e1979e492882612003f2895cce94cc35de6103ec31ccf2b4e7678b7",
+  "computation_seconds": 527.1715715440223,
+  "constant_upload_seconds": 4.942830446641892,
+  "full_round_median_ms": 20860.940562997712,
+  "maximum_compute_apdu_ms": 21186.551042017527,
+  "partial_round_median_ms": 6012.088499992387,
+  "persistent_round_table_bytes": 0,
+  "physical_negative_tests_passed": 5,
+  "total_wall_seconds": 532.2520029160078,
+  "upload_apdus": 236,
+  "verified_rounds": 68
+}

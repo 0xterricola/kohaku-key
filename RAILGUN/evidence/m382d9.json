@@ -1,0 +1,11 @@
+{
+  "cap_sha256": "2b7779129f3ea2096f9d3b4007d1064708c1c43ca8be5c7be21fd9be1b995132",
+  "ecc_reentry_workspace_isolation": true,
+  "encrypted_assertions": 155,
+  "kernel_dedicated_transient_bytes": 100,
+  "physical_memory_fit_verified": false,
+  "populated_workspace_revocation": true,
+  "total_transient_bytes_saved": 1793,
+  "verified_signatures": 6,
+  "verified_signing_rounds": 408
+}

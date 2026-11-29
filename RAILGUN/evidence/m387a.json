@@ -1,0 +1,23 @@
+{
+  "baseline_cap_sha256": "883c20ecc9b2408d0c4539b2ac6c48b5ad8c30e248e3923cb149677ff313805a",
+  "boundary_cases": 1074,
+  "correction_modulus": "2p",
+  "correction_mutation_checks": 408,
+  "correction_width_bytes": 32,
+  "deployed": false,
+  "estimated_upload_savings_ms": 8368.432795698922,
+  "full_record_bytes": 1569,
+  "linear_reductions_per_hash": 408,
+  "partial_record_bytes": 769,
+  "persistent_packet_bytes_saved": 192,
+  "physical_acceleration_verified": false,
+  "record_bytes": 58692,
+  "record_root_sha256": "440aa7b8c3c14ee4e2a4a05a1bf07cc3b583b0fea3826968db7cd6c66b198df2",
+  "rsa2_calls_per_hash": 1356,
+  "rsa5_calls_per_hash": 108,
+  "upload_apdus": 304,
+  "verified_corrections": 408,
+  "verified_linear_rows": 15096,
+  "verified_round_checkpoints": 2516,
+  "verified_vectors": 37
+}

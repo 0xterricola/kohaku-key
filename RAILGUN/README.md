@@ -1,135 +1,50 @@
-# RAILGUN — Secure Element Research
+# RAILGUN — secure element research
 
-Independent investigation of BabyJubJub, Poseidon,
-BN254 arithmetic, and hardware-assisted EdDSA signing.
+Experimental BabyJubJub EdDSA-Poseidon signing and JavaCard arithmetic research. **The current physical signer is M3.85**, deployed and validated in M3.86. The latest complete physical signature took **347412.56 ms** (5 minutes 47.413 seconds) on the tested JCOP4 configuration. This is a research result, not production readiness or live RAILGUN transaction interoperability.
 
-The [hardware performance index](benchmarks/HARDWARE-LEADERBOARD.md)
-records the fastest **measured** implementations within each workload
-and timing method. The [research roadmap](docs/ROADMAP.md)
-identifies the active two-phase signing work and JCOP4 compatibility checks.
+The machine-readable [research status](research-status.json) is authoritative for milestone and deployment state. Read the [research history](docs/RESEARCH-HISTORY.md), [evidence index](evidence/README.md), [performance index](benchmarks/HARDWARE-LEADERBOARD.md), [security boundaries](docs/SECURITY.md), and [roadmap](docs/ROADMAP.md) for interpretation.
 
-## Current physical accomplishments
+## Current measured signer
 
-### Native BabyJubJub scalar multiplication
+M3.86b exercised the M3.85 authenticated batched linear arithmetic CAP after M3.86a.3 provisioning. A new research spending key was generated internally; no spending-key export was observed. The host used SCv2 and authenticated streaming Poseidon records. The card generated a nonce commitment, accepted message authorization, computed the challenge and returned a signature. An independent dense Poseidon reference and independent BabyJubJub signature equation verified the result. A wrong message and duplicate final round were rejected. No transaction was broadcast.
 
-Converted BabyJubJub to short-Weierstrass representation
-and used JCOP3 native ECC KeyAgreement operations.
-
-- 2B initial median: 209.317 ms
-- Fixed 251-bit KB initial median: 207.989 ms
-- Initial regression: 20/20 verified full-point results
-
-The segmented software 2B baseline was 600.954497 seconds.
-The initial host-observed execution paths differed by
-approximately 2,871 times.
-
-### PACE point addition
-
-Native ALG_EC_PACE_GM point addition with public s=1:
-
-- 10 distinct input points
-- 10/10 verified full X/Y results
-- Initial median: 358.967 ms
-
-### Controlled warm-session benchmark
-
-Ten interleaved rounds:
-
-| Operation | Median |
+| Physical signing stage | Host-observed latency |
 | --- | ---: |
-| Native 2B | 347.034 ms |
-| Native KB | 352.742 ms |
-| PACE addition | 369.752 ms |
-| ECC no-op | 149.615 ms |
-| PACE no-op | 146.757 ms |
+| Commitment | 3047.90 ms |
+| Approval | 65.37 ms |
+| B9 challenge initialization | 13706.50 ms |
+| Poseidon computation | 284601.71 ms |
+| Record uploads | 45780.25 ms |
+| **Complete protocol** | **347412.56 ms** |
 
-All 50/50 APDUs passed.
+The 68 authenticated rounds used 372 upload APDUs. Stage figures are diagnostic timing scopes and do not sum exactly to the complete protocol. M3.86c.1 then rejected corrupted correction terms at rounds 0, 4 and 67 with `6A80`; nine continuation attempts returned `6985`. Fresh-session recovery passed. These observations do not establish physical memory erasure, side-channel resistance, or fault-injection resistance.
 
-These measurements include process startup, applet selection,
-PC/SC transport, and card execution. They are not isolated
-coprocessor latencies.
+## Architecture and evidence levels
 
-### Poseidon — fastest JCOP3 physical implementation
+```mermaid
+flowchart LR
+  H[Untrusted host: public records and witness] -->|SCv2 authenticated stream| C[Research card signer]
+  C -->|nonce commitment and signature| H
+  C --> K[Internally generated spending key]
+  H --> V[Independent public verifier]
+```
 
-The **7E RSA-5 sparse-dictionary** implementation is the fastest measured on-card Poseidon T3 implementation in this research: **~230.520 seconds/hash** reported over five canonical vectors, with **325/325 physical round states** verified. Two pinned original run records include `one-two` **230.716374 s** and `three-five` **230.569210 s**.
+The host can supply public arithmetic witnesses and streaming records. The card authenticates records before arithmetic and verifies the public inverse witness internally, retaining a legacy fallback. The key stays inside the card during the recorded signing path. Authentication and cryptographic equation checks do not prove that a user understood or approved a RAILGUN transaction. The source CAP SHA-256 is a build fingerprint, **not independent attestation of the exact bytes resident on the card**.
 
-The older implementation measured **376.979 s** for `[0,0]` and **375.644 s** for `[1,2]`; those remain historical baselines, not current records. The later **7F Barrett** variant passed 65/65 rounds on `one-two` but took **255.289453 s**, 10.65% longer than 7E in the reported single-run comparison. Benchmark timing boundaries are not fully identical. Neither T3 result establishes a viable on-card RAILGUN T6 challenge.
+Evidence is classified as mathematical validation, host JVM timing, JavaCard simulator execution with simulated RSA primitives, isolated physical public-input primitive measurements, or complete physical signatures. These are different claims. The [history](docs/RESEARCH-HISTORY.md) labels each milestone.
 
-See the [hardware leaderboard](benchmarks/HARDWARE-LEADERBOARD.md) and [7E/7F physical evidence](benchmarks/RESULTS.md).
+## Earlier hardware tracks
 
-### BN254 RSA modular squaring
+JCOP3 experiments established native custom-curve scalar multiplication, PACE-GM public point addition, RSA-assisted BN254 arithmetic, and Poseidon T3. The 7E RSA-5 T3 path verified five hashes and 325 round states at about 230.520 seconds/hash (reported); 7F Barrett verified one hash and 65 states at 255.289453 seconds. These are historical T3 workloads and are not the M3.85 T6 signer.
 
-Archived physical experiments document 120/120 successful
-APDUs against independent reference arithmetic.
+Mikkoph (bitgamma), an external Keycard developer, reported JCOP4 `setK((short)1)` compatibility for native custom-curve XY and PACE-GM. The tested curve's mathematical cofactor remains 8. The November 19 `4D01` PACE result was 50/50 at 150.046 ms median. A separate November 25 run physically verified the repository `4E01` CAP: 50/50 PACE vectors at 149.407 ms and 30/30 operation categories, 300/300 public APDUs, including native XY near 142 ms and RSA-1024 exponent-3 near 239 ms. These public-input primitive tests are not secret-key signing validation. See [JCOP4 results](benchmarks/JCOP4-2026-11-19.md) and the [November 25 evidence](benchmarks/JCOP4-2026-11-25.md).
 
-For dense operands, approximately 550 ms was observed for
-single-RSA squaring versus 633 ms for the earlier three-RSA
-implementation.
+## Active research decisions
 
-This does not demonstrate arbitrary field multiplication
-at equivalent speed.
+- Keep M3.85 as the physical signer baseline. The M3.87 compact correction format is validated offline, not deployed; its estimated upload saving is 8368.43 ms, with physical acceleration unverified.
+- Reject the M3.87 Barrett reduction candidate as a performance optimization. It was mathematically correct and faster in the host interpreter, but slower in 72/72 paired physical public-input reductions. Keep the existing long-division reducer. Do not deploy the combined Barrett candidate.
+- Investigate native XY integration in M3.88. The inspected `RailgunEC` currently obtains native X values and reconstructs Y; test provider K=1, allocation constraints, full-point validation, and measured signing impact before changing the baseline.
 
-## JCOP3 and JCOP4 compatibility
+## Offline reproduction
 
-The JCOP3 physical experiments establish native ECC, PACE-GM,
-BN254 arithmetic, and Poseidon research capabilities. The
-measurements are not evidence of complete hardware-isolated
-RAILGUN EdDSA-Poseidon signing.
-
-Mikkoph independently reproduced the PACE-GM operation on JCOP4.
-The tested JCOP4 provider required `key.setK((short)1)` at
-initialization step 7. This is a provider compatibility setting,
-not the BabyJubJub curve's mathematical cofactor (8).
-
-| Research result | JCOP3 | JCOP4 |
-| --- | --- | --- |
-| PACE-GM public vectors | 10/10 physical PASS | 50/50 physical PASS, independently reported |
-| PACE-GM median PC/SC transmit | 222.923 ms | 150.046 ms |
-| Native ECDH | Physically demonstrated | Independently demonstrated |
-| Local K=1 `4E00/4E01` CAP | Not physically tested | Offline verified; physical test pending |
-| Complete RAILGUN hardware signing | Not demonstrated | Not demonstrated |
-
-The reported JCOP4 PACE-GM median is 32.69% lower than the
-JCOP3 replay median. Different readers, hosts, and applet
-configurations prevent attributing this difference solely to
-JCOP4 silicon. CLI-inclusive and PC/SC transmit measurements
-must not be mixed.
-
-JCOP4.5 performance and compatibility remain unverified.
-
-### Reproduction and evidence
-
-- [JCOP3 physical replay](benchmarks/RESULTS.md)
-- [JCOP4 independent reproduction](benchmarks/JCOP4-2026-11-19.md)
-- [Cross-generation comparison](benchmarks/JCOP3-VS-JCOP4.md)
-- [K=1 applet compatibility experiment](experiments/physical-benchmark-runner/applets/pace-gm-k1/JCOP4-COMPATIBILITY.md)
-- [Developer setup](DEVELOPER-SETUP.md)
-- [Hardware safety](HARDWARE-SAFETY.md)
-- [JavaCard error diagnostics](JAVACARD-ERRORS.md)
-
-Four original machine-readable JCOP4 benchmark files supplied by Mikkoph are now archived, SHA-256-pinned and checked for internal consistency, without synthesizing samples. See [source and raw results](benchmarks/jcop4-2026-11-19/README.md). Physical re-execution of our separate `4E01` variant remains pending.
-
-## Current objectives
-
-1. Verify JCOP4 compatibility (Mikkoph's `4D01` result is complete; our `4E01` is pending)
-2. Validate two-phase synthetic-key BabyJubJub EdDSA-Poseidon signing on JCOP3, then JCOP4
-3. Evaluate Shell approval, host challenge binding, and progressive hardening with Keycard/Railgun developers
-4. Keep on-card Poseidon RSA-5 as a documented, paused performance track
-
-See the [research roadmap](docs/ROADMAP.md),
-[benchmark history](benchmarks/RESULTS.md), and
-[documentation conventions](docs/DOCUMENTATION-STYLE.md).
-
-## Reproducibility
-
-Some native ECC/PACE research CAPs and source are included with
-verified fingerprints. The original Poseidon 7E/7F CAP binaries
-and reconstructed arithmetic source are **not** redistributed
-pending dependency provenance and licensing review. Offline
-reference verification remains available without those binaries.
-
-CAPs are experimental. Do not install them on a wallet
-containing valuable credentials.
-
-Simulator correctness and physical device results must remain
-separately documented.
+Run the [developer setup](DEVELOPER-SETUP.md) commands and [evidence validator](scripts/check_research_evidence.py). The [archive workflow](evidence/README.md) explains source and sanitized derivative SHA-256 values. This repository contains public research artifacts only. No wallet credentials, unique card certificates, or physical card access is required for offline validation.

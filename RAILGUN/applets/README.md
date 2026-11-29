@@ -4,6 +4,8 @@ Research applets for evaluating BabyJubJub elliptic-curve operations, BN254 fiel
 
 These implementations are experimental and are not production-ready hardware signers.
 
+The current M3.85 physical signer is documented in the [research status](../research-status.json) and [chronology](../docs/RESEARCH-HISTORY.md). Its CAP fingerprint is archived as evidence; its signer CAP is not distributed in this applet directory. The listed applets are earlier public-input research probes.
+
 ## Applet overview
 
 | Applet | Purpose | Validation |

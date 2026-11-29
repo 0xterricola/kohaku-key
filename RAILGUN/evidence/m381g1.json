@@ -1,0 +1,9 @@
+{
+  "cap_sha256": "12fc18362e1979e492882612003f2895cce94cc35de6103ec31ccf2b4e7678b7",
+  "explicit_kernel_transient_bytes": 1893,
+  "negative_tests_passed": 8,
+  "persistent_round_table_bytes": 0,
+  "physical_memory_fit_verified": false,
+  "physical_operations": 0,
+  "verified_checkpoints": 408
+}

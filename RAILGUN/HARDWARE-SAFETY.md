@@ -72,6 +72,4 @@ Run:
 
 These commands do not access a physical card.
 
-Physical behavior of our locally built `4E00/4E01` CAP
-remains unverified; Mikkoph's separate JCOP4 `4D00`
-variant has independent physical-vector evidence.
+The locally built `4E00/4E01` CAP was physically verified on public inputs by Mikkoph on November 25. His earlier `4D00` variant is separate evidence. See [November 25 results](benchmarks/JCOP4-2026-11-25.md). Neither public-input result validates secret-key signing.

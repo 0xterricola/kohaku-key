@@ -67,3 +67,15 @@ Fastest measured JCOP3 on-card Poseidon T3: **7E RSA-5**. Five canonical vectors
 ## Poseidon T3 — 7F Barrett
 
 JCOP3 physical `one-two`: **65/65 rounds PASS**, **255.289453 s** host elapsed. The 7E baseline was **230.716374 s**. 7F was **10.65% slower** in this single-run comparison. See the [7F report](poseidon-t3-rsa5-7f-2026-11-23/README.md).
+
+## Complete JCOP4 physical signer history — M3.82 to M3.86
+
+These are measured complete research signing protocols, distinct from JCOP3 Poseidon T3 public hashes and isolated primitive timings. Source and sanitized manifest hashes are in the [evidence index](../evidence/README.md).
+
+| Signer implementation / validation | Complete protocol | Poseidon compute | B9 initialization | Uploads | Evidence |
+| --- | ---: | ---: | ---: | ---: | --- |
+| M3.82h original physical streaming signer | 726647.18 ms | 507673.59 ms | 186588.55 ms | 29081.28 ms | [M3.82h public manifest](../evidence/m382h.json) |
+| M3.83 acceleration, M3.84b signature | 553480.10 ms | 507473.07 ms | 13562.92 ms | 29190.18 ms | [M3.84b public manifest](../evidence/m384b.json) |
+| **M3.85 batched signer, M3.86b validation** | **347412.56 ms** | **284601.71 ms** | **13706.50 ms** | **45780.25 ms** | [M3.86b public manifest](../evidence/m386b.json) |
+
+From M3.82 to M3.86b, complete latency fell **52.19%**. From M3.84b to M3.86b it fell **37.231%**, a **1.593×** end-to-end acceleration; Poseidon computation improved **1.783×**. These percentages use the source manifest timings. M3.85 names the current signer implementation; M3.86 names its deployment and validation sequence. The M3.87 compact correction upload estimate is not a physical signature measurement. The M3.87 Barrett isolated physical probe was slower and its signer candidate was not deployed. See [history](../docs/RESEARCH-HISTORY.md).

@@ -6,6 +6,8 @@ This file defines editorial conventions for the `RAILGUN/` research documentatio
 
 | Location | Purpose | Update policy |
 | --- | --- | --- |
+| [`research-status.json`](../research-status.json) | Canonical machine-readable signer, validation, experiment and deployment state | Update with every milestone |
+| [`evidence/index.json`](../evidence/index.json) | Original and sanitized artifact SHA-256 values | Add reviewed public derivatives with source provenance |
 | [`README.md`](../README.md) | Current project status and navigation | Update with meaningful research milestones |
 | [`docs/ROADMAP.md`](ROADMAP.md) | Next experiments, exit criteria, and paused tracks | Keep forward-looking claims explicit |
 | [`benchmarks/HARDWARE-LEADERBOARD.md`](../benchmarks/HARDWARE-LEADERBOARD.md) | Fastest verified *within a measured workload and timing scope* | Cite source data; never imply theoretical optimality |
@@ -20,7 +22,7 @@ This file defines editorial conventions for the `RAILGUN/` research documentatio
 - Prefer sentence-case headings, consistent terminology, Markdown links to local documents, and repository-root-relative commands in fenced `sh` blocks.
 - Use ISO `YYYY-MM-DD` dates for experiments. Present metadata as bullets or a table, rather than relying on trailing spaces for line breaks.
 - Keep source code, APDU bytes, identifiers, AIDs, file names, tool output, and original machine-readable benchmark evidence byte-for-byte intact.
-- Check relative links against tracked files. Do not replace links to unavailable historical artifacts with invented URLs or files.
+- Check relative links against tracked and newly created files. Do not replace links to unavailable historical artifacts with invented URLs or files.
 
 Run the read-only documentation check from repository root:
 
@@ -33,7 +35,7 @@ python3 -B RAILGUN/scripts/check_documentation.py
 - In narrative prose, use **BabyJubJub**, **Poseidon T3**/**Poseidon T6**, **PACE-GM**, **JCOP3**/**JCOP4**, **PC/SC**, **JavaCard**, **CAP**, and **SHA-256**. Preserve historical source names and code identifiers exactly.
 - Distinguish **public-input arithmetic tests**, **simulator tests**, **physical hardware correctness**, **complete signing**, and **production security**. Passing one category is not evidence for another.
 - A cross-generation speed comparison must state the reader, host, applet variant, operation, and timing boundary. Never attribute a measured ratio solely to chip generation unless those variables are controlled.
-- Keep `4D01` (Mikkoph's physically tested K=1 applet) separate from `4E01` (locally built, offline validated, physical execution pending as of 2026-11-24).
+- Keep `4D01` (Mikkoph's November 19 physically tested K=1 applet) separate from the repository `4E01` CAP (physically tested on November 25). Both tests use public inputs and neither validates the M3.85 signer.
 - For signer prototypes, distinguish **synthetic-key signing**, **private-scalar isolation during signing**, **secure key provisioning**, **host challenge/transaction binding**, **nonce/session security**, and **trusted approval**.
 
 ## Benchmark reporting
@@ -43,6 +45,7 @@ For new benchmarks, record the experiment/date, card generation, reader, JavaCar
 Label reported summaries that lack original per-sample traces. Do not fabricate missing JSON samples, calculate statistical confidence from single runs, equate `PARTIAL` operation categories with APDU failure ratios, or silently replace archived historical results.
 
 For the current measured baseline and its caveats, see the [hardware leaderboard](../benchmarks/HARDWARE-LEADERBOARD.md).
+For every new milestone, update the canonical status, evidence index, benchmark history and chronology together, then run the [offline evidence validator](../scripts/check_research_evidence.py).
 
 ## Command and card safety
 

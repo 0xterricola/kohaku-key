@@ -1,0 +1,18 @@
+{
+  "candidate_manifest_sha256": "2f9cd740b18f2de930e9fe456a852d045166ae966a737e50afbe4b08ed004edf",
+  "cap_sha256": "883c20ecc9b2408d0c4539b2ac6c48b5ad8c30e248e3923cb149677ff313805a",
+  "correction_negative_tests_passed": 3,
+  "correction_session_revocations": 9,
+  "deployed": false,
+  "encrypted_assertions": 188,
+  "native_execution_manifest_sha256": "55ae0131af352b665f42df1114e3a73a5a63389200b9638d61df09b59118d834",
+  "native_streaming_core_executed": true,
+  "physical_acceleration_verified": false,
+  "physical_memory_fit_verified": false,
+  "record_bytes": 71748,
+  "record_root_sha256": "4c565559a3d0eabd51c8223736152f94394c6df28225be50a8e1d255965381c7",
+  "upload_apdus_per_signature": 372,
+  "verified_signatures": 6,
+  "verified_signing_rounds": 408,
+  "witness_negative_tests_passed": 10
+}

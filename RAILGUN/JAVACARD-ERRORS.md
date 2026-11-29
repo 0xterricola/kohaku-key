@@ -65,8 +65,7 @@ the public vectors.
 K=1 is a provider compatibility setting, not
 the research curve's mathematical cofactor (8).
 
-The local 4E00 variant remains unverified on
-physical JCOP4 hardware.
+The local 4E00 variant later passed physical public-vector tests on JCOP4; see [November 25 results](benchmarks/JCOP4-2026-11-25.md).
 
 ## Troubleshooting
 

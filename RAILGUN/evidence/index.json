@@ -1,0 +1,180 @@
+{
+  "artifacts": {
+    "jcop4-4e01-ops": {
+      "public_file": "jcop4-4e01-ops.json",
+      "public_sha256": "b0543b870a73976359d87bf6cdb14e910ad1c210e5a9c61236f04782eb418ddf",
+      "source_file": "raw/native-ops-4e01-2026-11-25.json",
+      "source_sha256": "e51cda99af7cc89156c3fbc7f4136f7032eeccc3c918815e05ad4e1911c5b9bf"
+    },
+    "jcop4-4e01-pace": {
+      "public_file": "jcop4-4e01-pace.json",
+      "public_sha256": "64077abce0d01f03b87f95357bc542d3f679e3634e309a647f1471bd2fd2763e",
+      "source_file": "raw/pace-k1-4e01-2026-11-25.json",
+      "source_sha256": "2f748b4c6b8726dec6354f9ee9f5985e144bf93b181f1806175dafc4ed0c1948"
+    },
+    "m381g1": {
+      "public_file": "m381g1.json",
+      "public_sha256": "004cbb9bbe0c9f119f66af39dd459420a85473f3edd7d9221392c6faa6b172cc",
+      "source_file": "m381g1-simulator-cdwwzt03/streaming-manifest.json",
+      "source_sha256": "c25aa552ae7181a0f1f072f5195d6ce18fbc91eef73c57781dd0362962eb60ec"
+    },
+    "m381h": {
+      "public_file": "m381h.json",
+      "public_sha256": "811de2ea9b005f71d2e1947d868bbf1e94802c2eeef2f1788dfc483e8b872a53",
+      "source_file": "m381h-physical-streaming-yq0tal3b/physical-results.json",
+      "source_sha256": "a7fa57fa1a2ab0d9f86f84ca1e1e11becd17569e1d5436b64df8b4afbd638efa"
+    },
+    "m382d9": {
+      "public_file": "m382d9.json",
+      "public_sha256": "31ac13463203ba792e693133a9e93c6a790f3a68475868217254730009d078db",
+      "source_file": "m382d9-ecc-workspace-ly2rjkbg/ecc-workspace-manifest.json",
+      "source_sha256": "75df69bb0b798e21c07bbc4788d292a6ca5cd8f0e3b3a3097c2e4bac4cb2e8c7"
+    },
+    "m382h": {
+      "public_file": "m382h.json",
+      "public_sha256": "8a10afd6ddd0a4186505a2345e60e4f05eb16f04a658678aeb9451ed10ab1b9a",
+      "source_file": "m382h-physical-signature-eq3og873/physical-signature.json",
+      "source_sha256": "02f1db961597653b4b25357abc7d302d0b5469f278d0d2e95af6c203dc9b368b"
+    },
+    "m383b": {
+      "public_file": "m383b.json",
+      "public_sha256": "a672a56ea247e3e0ca0b572057b197a205a62c0583e20b9c17863bbc13da87af",
+      "source_file": "m383b-public-inverse-tikscdpr/verified-inverse-manifest.json",
+      "source_sha256": "6a5152647929f644a62a4f8e4304576a9d9216101b21427a22c6c50bb7472898"
+    },
+    "m384b": {
+      "public_file": "m384b.json",
+      "public_sha256": "924597ee7cb4c003a630e65dfdb2439ec24b5515f0bb65c4367bb29440385ea6",
+      "source_file": "m384b-accelerated-signature-it7kw76d/physical-signature.json",
+      "source_sha256": "74159873532d4885e9e6f77ad3d31b2668cc915c3f44f62fee78f6d060265aa1"
+    },
+    "m384c": {
+      "public_file": "m384c.json",
+      "public_sha256": "746cba7e5127411fd543eff7a8f4a8aa3f455b72e3ad6a1ae71ed933d8563b24",
+      "source_file": "m384c-physical-witness-i5nbqd55/physical-witness-validation.json",
+      "source_sha256": "7b8e2dd563525b529b5421ca4b5b961b36c758a995ae7bc3b4df93d1f75d7760"
+    },
+    "m385b1": {
+      "public_file": "m385b1.json",
+      "public_sha256": "53667a9790ac2384c922fc99a4f213f4fa8a31cbafec2cb41aaabf10d321e73b",
+      "source_file": "m385b1-authenticated-batched-bfr93x01/native-batched-manifest.json",
+      "source_sha256": "2f9cd740b18f2de930e9fe456a852d045166ae966a737e50afbe4b08ed004edf"
+    },
+    "m385c1": {
+      "public_file": "m385c1.json",
+      "public_sha256": "3053ae33de47dc7e88fd3b9548f444b49b0a2961a97e226f91b21a3ec4d125f9",
+      "source_file": "m385c1-fail-closed-g0wi3hyk/native-execution-manifest.json",
+      "source_sha256": "55ae0131af352b665f42df1114e3a73a5a63389200b9638d61df09b59118d834"
+    },
+    "m385c1-log": {
+      "public_file": "m385c1-log.txt",
+      "public_sha256": "40ba69b0d33179e29eb6c919c5e0fd7f664fd623308adbeb298ecb8847077cf7",
+      "source_file": "m385c1-fail-closed-g0wi3hyk/native-regression.log",
+      "source_sha256": "95b853091c1f959a5dd56fda7044a3f0cb0cbfea61a38b8444374c8494d7fe0b"
+    },
+    "m385d": {
+      "public_file": "m385d.json",
+      "public_sha256": "4b20bf6815559c852761a08e7f3a2f0722e17c30619581fc5cba4ecec4fbec2c",
+      "source_file": "m385d-encrypted-batched-iq625q79/encrypted-batched-manifest.json",
+      "source_sha256": "25283856b37bb9e5d73c450f73ea4ec8e1637238feb3137362ed5503a6d98a33"
+    },
+    "m385d-log": {
+      "public_file": "m385d-log.txt",
+      "public_sha256": "867eaaab14d1edd263d7cc6953c2a0ce1d349124132eeb38f1a816bfe30468bd",
+      "source_file": "m385d-encrypted-batched-iq625q79/regression.log",
+      "source_sha256": "b491b31cb719e439eb1c08f6891369b124354bf2219feae7f9791906ec033c4b"
+    },
+    "m386a3": {
+      "public_file": "m386a3.json",
+      "public_sha256": "ea66b65fab00135efb8f5b68a7ca2e9f2baa7d0ec9e3eda4ff6b47d1f8e27695",
+      "source_file": "m386a3-batched-physical-tvq1y5wl/provisioning.json",
+      "source_sha256": "aef9d2e6af8f820a022655dc05e5d20f66f0d807e2028baf866e4b3062ef2e69"
+    },
+    "m386b": {
+      "public_file": "m386b.json",
+      "public_sha256": "d76b98a9bbac9050d405a8a1d0f7caa2ce2132927b44c2a835afdca475163c51",
+      "source_file": "m386b-batched-signature-zoi_fqdb/physical-signature.json",
+      "source_sha256": "801acad737eddd1b58ae005f907d028051ab88897d5fc638ac311844cdcdb5ba"
+    },
+    "m386c1": {
+      "public_file": "m386c1.json",
+      "public_sha256": "aa9004b56c5b63f896c691d0d71144f8c63137061eb0fb8ffe7bb8d53f088e80",
+      "source_file": "m386c1-correction-security-ndng3chs/physical-correction-validation.json",
+      "source_sha256": "e8eaff4827ba99937ba6264fb0cf6c83416724fabe34089779da16df5b433e45"
+    },
+    "m387a": {
+      "public_file": "m387a.json",
+      "public_sha256": "f392fedd637a5e91c0559d75073814d46e4099781c17f6b3c52b1440e8f3e9ba",
+      "source_file": "m387a-compact-corrections-0t1kra_c/compact-correction-manifest.json",
+      "source_sha256": "012a2e09d0c0f215d984053e7ab2bc0770b82bb70fcfdeaccb1488cbd4c08edf"
+    },
+    "m387b": {
+      "public_file": "m387b.json",
+      "public_sha256": "2223916445a153a4acc70927e568a4c0362d684df69e14fba0c51bde16b949c6",
+      "source_file": "m387b-compact-native-e1g3ptn1/compact-native-manifest.json",
+      "source_sha256": "96cd37a3fb745904b962f5d067f776ffb1df7bbd791c88d8ecafc333935a1b1b"
+    },
+    "m387c": {
+      "public_file": "m387c.json",
+      "public_sha256": "4a544106afa90386f517c2d9fac030ed4672a37bd22695542cf365296e154881",
+      "source_file": "m387c-barrett-oracle-_s3qdmsr/barrett-oracle-manifest.json",
+      "source_sha256": "e8fe6fda096fb2c8dffcbdc05dd88f274757cb6d07cc830a234f889d3f2612d3"
+    },
+    "m387d": {
+      "public_file": "m387d.json",
+      "public_sha256": "b1fe6a2c34b41401798e91d43a41fc1e888cb13363bb89208ed555100bb12617",
+      "source_file": "m387d-inplace-barrett-1bfuea27/barrett-native-manifest.json",
+      "source_sha256": "ac688c4042e6e2a34c5aacdc757b20d421333974b71f9bc238bf0a3ac8ae8719"
+    },
+    "m387e": {
+      "public_file": "m387e.json",
+      "public_sha256": "6a60ece0e11b1761aeda635f3433d419ee4ae48ee84e4f4b273d3e079be3c386",
+      "source_file": "m387e-barrett-candidate-y5_s6km1/barrett-cap-candidate.json",
+      "source_sha256": "6700bcbc2497270e01313d47f200eee439c7373429909e4f6843c11297f8f0bb"
+    },
+    "m387e-log": {
+      "public_file": "m387e-log.txt",
+      "public_sha256": "ad047c894488ff966caf5167b643d684e2e095c6c467fad9df0cc65dbc6181c0",
+      "source_file": "m387e-barrett-candidate-y5_s6km1/reduction-comparison.log",
+      "source_sha256": "ee386d5e7901b2baed71a304c5516fc03a1d407f5e083926f73e04177513893c"
+    },
+    "m387f": {
+      "public_file": "m387f.json",
+      "public_sha256": "a9e41e338266be617f931274d56f08de25b39787c6f29ef50933b9f60581f16d",
+      "source_file": "m387f-isolated-reduction-077djhhw/reduction-probe-manifest.json",
+      "source_sha256": "ff3e0be79db4ebdac98f30af099456075815e52926dc8f36b5467efd79bb7c10"
+    },
+    "m387g": {
+      "public_file": "m387g.json",
+      "public_sha256": "84ba3080d26e984ea8cbd672bd7aea6cb085a32d30bef72e311e673130fe6b16",
+      "source_file": "m387g-physical-reduction-sjp5yy1z/physical-reduction-comparison.json",
+      "source_sha256": "8b72a2f2acaf640edd157e50a57cbdd69530702ce6447e955f0f1f5742e07356"
+    },
+    "m387g-samples": {
+      "public_file": "m387g-samples.json",
+      "public_sha256": "5b0afb4ea1d1dace12358715bd02c5838ccd6af13a609c61fb1cd2c1521bfe82",
+      "source_file": "m387g-physical-reduction-sjp5yy1z/samples.jsonl",
+      "source_sha256": "f61334bac5289075425ba52d4ab92f7855d8d415bfb54c7d1361058b03e30e32"
+    },
+    "reduction-contract": {
+      "public_file": "reduction-contract.txt",
+      "public_sha256": "e31269e8551931c173573caf0a81f9d1f6d043405ed784d3f39c6d2fea9668b5",
+      "source_file": "m387c-barrett-oracle-_s3qdmsr/reduction-contract.txt",
+      "source_sha256": "e31269e8551931c173573caf0a81f9d1f6d043405ed784d3f39c6d2fea9668b5"
+    },
+    "reduction-inputs": {
+      "public_file": "reduction-inputs.bin",
+      "public_sha256": "9fb6077a2affdf2c5978ea8eb09082dae5b2ef8d8f5f2ffedcc894f198423cc2",
+      "source_file": "m387f-isolated-reduction-077djhhw/physical-reduction-inputs.bin",
+      "source_sha256": "9fb6077a2affdf2c5978ea8eb09082dae5b2ef8d8f5f2ffedcc894f198423cc2"
+    },
+    "reduction-kernel": {
+      "public_file": "reduction-kernel.java",
+      "public_sha256": "77e977bb3fc43cc4d45134a58c8cd39936a3ee249c6f3527c6ffc0d0b02689bc",
+      "source_file": "m387f-isolated-reduction-077djhhw/source/Bn254UnifiedMath.java",
+      "source_sha256": "77e977bb3fc43cc4d45134a58c8cd39936a3ee249c6f3527c6ffc0d0b02689bc"
+    }
+  },
+  "last_evidence_update": "2026-11-29",
+  "schema": 1
+}

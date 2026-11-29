@@ -1,0 +1,44 @@
+    public void modRed(byte[] a, short aOff, short aLen, byte[] n, short nOff, short nLen) {
+        short divisionRound = 0;
+        short firstDivisorDigit = (short)(n[0] & 0xFF);
+        short divisorBitShift = (short)(Bn254UnifiedMath.highestBit((short)(firstDivisorDigit + 1)) - 1);
+        byte secondDivisorDigit = n[1];
+        byte thirdDivisorDigit = n[2];
+        for (short divisorShift = (short)(aLen - nLen); divisorShift >= 0; divisorShift = (short)(divisorShift - 1)) {
+            while (!Bn254UnifiedMath.shiftLesser(a, aOff, aLen, divisorShift, (short)(divisionRound > 0 ? divisionRound - 1 : 0), n, nLen)) {
+                short divisorDigit;
+                short dividendDigits = divisionRound == 0 ? (short)0 : (short)((short)a[(short)(aOff + divisionRound - 1)] << 8);
+                if ((dividendDigits = (short)(dividendDigits | (short)(a[(short)(aOff + divisionRound)] & 0xFF))) < 0) {
+                    dividendDigits = (short)(dividendDigits >>> 1 & 32767);
+                    divisorDigit = (short)(firstDivisorDigit >>> 1 & 32767);
+                } else {
+                    short dividendBitShift = (short)(Bn254UnifiedMath.highestBit(dividendDigits) - 1);
+                    short bitShift = dividendBitShift <= divisorBitShift ? dividendBitShift : divisorBitShift;
+                    dividendDigits = Bn254UnifiedMath.shiftBits(dividendDigits, divisionRound < 63 ? a[(short)(aOff + divisionRound + 1)] : (byte)0, divisionRound < (short)(nLen - 2) ? a[(short)(aOff + divisionRound + 2)] : (byte)0, bitShift);
+                    divisorDigit = Bn254UnifiedMath.shiftBits(firstDivisorDigit, secondDivisorDigit, thirdDivisorDigit, bitShift);
+                }
+                short multiple = (short)(dividendDigits / (short)(divisorDigit + 1));
+                if (multiple < 1) {
+                    multiple = 1;
+                }
+                this.timesMinus(a, aOff, aLen, divisorShift, multiple, n, nLen);
+            }
+            divisionRound = (short)(divisionRound + 1);
+        }
+    }
+
+MEMORY ALLOCATIONS
+0031: private byte[] tmp = JCSystem.makeTransientByteArray((short)308, (byte)1);
+0034: private final byte[] rsa5Modulus = new byte[] {
+0293: private final byte[] BN254_MODULUS = new byte[] {
+
+CALL SITES
+Bn254UnifiedMath.java:86: public void pow5Fast(
+Bn254UnifiedMath.java:103: this.modRed(
+Bn254UnifiedMath.java:134: this.modRed(
+Bn254UnifiedMath.java:153: public void modRed(byte[] a, short aOff, short aLen, byte[] n, short nOff, short nLen) {
+Bn254UnifiedMath.java:326: this.modRed(
+Bn254UnifiedMath.java:549: public void batchHalfReduce(
+Bn254UnifiedMath.java:574: modRed(
+StreamingPoseidonCore.java:167: math.pow5Fast(
+StreamingPoseidonCore.java:375: math.batchHalfReduce(

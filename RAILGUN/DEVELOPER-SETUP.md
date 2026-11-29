@@ -1,6 +1,6 @@
 # RAILGUN Developer Setup
 
-Reproduce the Kohaku Key PACE-GM research without accessing
+Reproduce the Kohaku Key public research evidence offline, without accessing
 or modifying a physical smart card.
 
 ## Requirements
@@ -30,9 +30,11 @@ or proprietary SDK components through this repository.
 python3 -B RAILGUN/scripts/check_developer_setup.py
 python3 -B -m unittest discover -s RAILGUN/tests -p 'test_physical_pace.py' -v
 python3 -B RAILGUN/scripts/benchmark.py
+python3 -B RAILGUN/scripts/check_research_evidence.py
+python3 -B RAILGUN/scripts/check_documentation.py
 ```
 
-All three commands are offline.
+All five commands are offline.
 
 ## Build the JCOP4 compatibility CAP
 
@@ -107,12 +109,9 @@ Published median PC/SC transmit measurements:
 - JCOP3: 222.923 ms
 - JCOP4 with K=1: 150.046 ms
 
-Our 4E00 variant compiles and passes offline validation.
-Physical execution of this exact CAP remains unverified.
+The repository 4E01 CAP was physically tested by the external contributor on November 25: 50/50 PACE vectors and 300/300 public operation APDUs. See [November 25 results](benchmarks/JCOP4-2026-11-25.md). This public-input probe does not validate the M3.85 signer.
 
 K=1 is an experimentally observed JCOP4 provider setting,
 not the underlying curve's mathematical cofactor (8).
 
-Consult the JCOP4-COMPATIBILITY.md document in the
-pace-gm-k1 applet directory for detailed evidence and
-CAP reproducibility information.
+Consult the [JCOP4 compatibility notes](experiments/physical-benchmark-runner/applets/pace-gm-k1/JCOP4-COMPATIBILITY.md) for CAP reproducibility. The [current signer evidence](evidence/README.md) and [status](research-status.json) are separate.

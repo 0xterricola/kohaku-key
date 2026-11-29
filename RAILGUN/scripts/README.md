@@ -25,6 +25,8 @@ See [hardware developer setup](../DEVELOPER-SETUP.md) and
 ```sh
 python3 -B RAILGUN/scripts/check_developer_setup.py
 python3 -B RAILGUN/scripts/benchmark.py
+python3 -B RAILGUN/scripts/check_research_evidence.py
+python3 -B RAILGUN/scripts/check_documentation.py
 python3 -B -m unittest discover -s RAILGUN/tests -p 'test_*.py' -v
 ```
 
@@ -37,3 +39,5 @@ Run `python3 -B RAILGUN/scripts/poseidon_t3_7e.py --self-test` from the reposito
 ## Poseidon T3 — 7F Barrett
 
 Run `python3 -B RAILGUN/scripts/poseidon_t3_7f.py --self-test` to verify all five canonical vectors.
+
+The [archive workflow](../evidence/README.md) uses `archive_research.py` with explicit allowlisted fields and separate source/derivative hashes. It has no hardware dependencies.

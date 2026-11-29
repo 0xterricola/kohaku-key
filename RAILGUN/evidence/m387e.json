@@ -1,0 +1,20 @@
+{
+  "additional_rsa_objects": 0,
+  "additional_transient_arrays": 0,
+  "barrett_median_ms": 45.593542,
+  "baseline_cap_sha256": "883c20ecc9b2408d0c4539b2ac6c48b5ad8c30e248e3923cb149677ff313805a",
+  "benchmark_trials": 5,
+  "cap_component_bytes": 30527,
+  "cap_sha256": "440487d9ba4a5bfc81c94824c5e4ab2e51ee1cf3ed2b611fcf2985408ee2fa3a",
+  "deployed": false,
+  "interpreter_performance_improved": true,
+  "interpreter_speedup": 1.0933913184459325,
+  "long_division_median_ms": 49.851583,
+  "physical_acceleration_verified": false,
+  "physical_signature_manifest_sha256": "801acad737eddd1b58ae005f907d028051ab88897d5fc638ac311844cdcdb5ba",
+  "record_bytes": 58692,
+  "record_root_sha256": "440aa7b8c3c14ee4e2a4a05a1bf07cc3b583b0fea3826968db7cd6c66b198df2",
+  "unique_input_positions": 1224,
+  "upload_apdus": 304,
+  "verified_reductions": 14688
+}

@@ -1,0 +1,19 @@
+{
+  "authentication_before_arithmetic": true,
+  "candidate_manifest_sha256": "2f9cd740b18f2de930e9fe456a852d045166ae966a737e50afbe4b08ed004edf",
+  "cap_sha256": "883c20ecc9b2408d0c4539b2ac6c48b5ad8c30e248e3923cb149677ff313805a",
+  "correction_negative_tests": 4,
+  "dedicated_workspace_wipe_verified": true,
+  "deployed": false,
+  "fresh_session_recovery_verified": true,
+  "native_streaming_core_executed": true,
+  "observed_rsa2_calls_per_hash": 1356,
+  "observed_rsa5_calls_per_hash": 108,
+  "physical_acceleration_verified": false,
+  "physical_memory_fit_verified": false,
+  "rejected_session_state_erasure_verified": true,
+  "rsa_primitive_simulated": true,
+  "session_revocation_checks": 12,
+  "verified_round_checkpoints": 2516,
+  "verified_vectors": 37
+}

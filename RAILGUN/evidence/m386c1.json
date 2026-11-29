@@ -1,0 +1,16 @@
+{
+  "cap_sha256": "883c20ecc9b2408d0c4539b2ac6c48b5ad8c30e248e3923cb149677ff313805a",
+  "completed_signatures": 0,
+  "correction_negative_tests_passed": 3,
+  "fault_injection_resistance_verified": false,
+  "fresh_session_recovery_verified": true,
+  "physical_signature_manifest_sha256": "801acad737eddd1b58ae005f907d028051ab88897d5fc638ac311844cdcdb5ba",
+  "provisioning_manifest_sha256": "aef9d2e6af8f820a022655dc05e5d20f66f0d807e2028baf866e4b3062ef2e69",
+  "public_key_unchanged": true,
+  "record_root_sha256": "4c565559a3d0eabd51c8223736152f94394c6df28225be50a8e1d255965381c7",
+  "registry_unchanged": true,
+  "session_revocation_checks": 9,
+  "side_channel_resistance_verified": false,
+  "spending_key_exports": 0,
+  "valid_prefix_rounds": 71
+}

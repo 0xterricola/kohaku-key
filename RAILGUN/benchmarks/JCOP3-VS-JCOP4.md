@@ -100,8 +100,7 @@ the tested JCOP4 provider without the correction.
 The independently verified JCOP4 implementation was
 Mikkoph's separate 4D00 variant.
 
-Our 4E00/4E01 variant passes offline CAP verification
-and mock tests; its physical execution remains unverified.
+The repository 4E00/4E01 variant later passed 50/50 physical PACE vectors and 300/300 public operation APDUs in an independent November 25 run. See the [separate record](JCOP4-2026-11-25.md).
 
 ## Measurement limitations
 
@@ -114,9 +113,7 @@ cryptographic engine execution time.
 
 The four original JCOP4 machine-readable JSON artifacts are now [archived and hash-pinned](jcop4-2026-11-19/README.md), including all 50 individual K=1 PACE-GM samples. Data-integrity regression tests pass; these are independently supplied reports, not locally repeated JCOP4 physical runs. No per-sample measurements have been reconstructed or invented.
 
-The results establish research capability and
-reproducibility, not side-channel security or a
-complete hardware-isolated RAILGUN signing implementation.
+These cross-generation public-input primitive results establish research capability and reproducibility. A separate [M3.85 research signer](RESULTS.md) later produced a complete physical signature. Neither result establishes side-channel security, live transaction interoperability or production readiness.
 
 ## Sources
 
@@ -131,4 +128,4 @@ dated 2026-11-19:
 - JCOP4-2026-11-19.md
 - https://gist.github.com/bitgamma/18bed236b7073b8b951f26ba68e76515
 
-Original JCOP4 machine-readable result files: [imported evidence](jcop4-2026-11-19/README.md), SHA-256 and aggregate checks passed; independent physical reproduction of `4E01` pending.
+Original November 19 JCOP4 files: [imported evidence](jcop4-2026-11-19/README.md). The independent physical `4E01` reproduction occurred on [November 25](JCOP4-2026-11-25.md).

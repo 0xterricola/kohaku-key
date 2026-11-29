@@ -54,8 +54,7 @@ not the modified applet's runtime behavior.
 Mikkoph independently reported 50/50 physical PACE-GM vector
 matches on JCOP4 using his separately built K=1 variant
 (package `F0424E3235344D00`), with 150.046 ms median
-per-APDU transmit latency. His result does not constitute a
-physical test of this `4E00` CAP.
+per-APDU transmit latency. That November 19 result did not test this `4E00` CAP. A separate November 25 run physically verified the repository CAP: 50/50 PACE vectors and 300/300 public operation APDUs. See [November 25 evidence](../../../../benchmarks/JCOP4-2026-11-25.md).
 
 `K=1` is a provider-specific research compatibility setting,
 not the actual curve cofactor (8). Arbitrary-point and subgroup
@@ -92,6 +91,6 @@ uncompressed contents prefixed by an 8-byte big-endian length.
 
 This digest identifies the tested component payloads, but
 does not establish reproducibility across other SDK/compiler
-versions or prove physical JCOP4 execution.
+versions or itself prove physical JCOP4 execution. The November 25 contributor run separately tested the repository CAP fingerprint.
 
 The original published CAP is unchanged.
