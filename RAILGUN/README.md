@@ -62,3 +62,12 @@ and [public reproduction evidence](experiments/m386b-physical-signature/expected
 
 Fresh installation and independent second-card execution
 remain unverified.
+
+
+### Architecture and security boundaries
+
+The [M3.86b research overview](docs/M3.86b-RESEARCH-OVERVIEW.md)
+explains the ZKNOX and Keycard foundations, host/card
+responsibilities, signing-key containment, performance
+progression, tested security properties and remaining
+product-integration limitations.
