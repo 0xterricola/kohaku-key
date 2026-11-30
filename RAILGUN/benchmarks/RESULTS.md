@@ -81,3 +81,11 @@ These are measured complete research signing protocols, distinct from JCOP3 Pose
 | **M3.85 batched signer, M3.86b validation** | **347412.56 ms** | **284601.71 ms** | **13706.50 ms** | **45780.25 ms** | [M3.86b public manifest](../evidence/m386b.json) |
 
 From M3.82 to M3.86b, complete latency fell **52.19%**. From M3.84b to M3.86b it fell **37.231%**, a **1.593×** end-to-end acceleration; Poseidon computation improved **1.783×**. These percentages use the source manifest timings. M3.85 names the current signer implementation; M3.86 names its deployment and validation sequence. The M3.87 compact correction upload estimate is not a physical signature measurement. The M3.87 Barrett isolated physical probe was slower and its signer candidate was not deployed. See [history](../docs/RESEARCH-HISTORY.md).
+
+## P0.4-R1 — Physical reference signing
+
+Three independently verified macOS + JCOP4 signatures.
+Median latency: 4.130233 seconds, with Poseidon
+computed on the host.
+
+See [the physical reference benchmark](P0.4-R1-PHYSICAL-REFERENCE-SIGNING.md).

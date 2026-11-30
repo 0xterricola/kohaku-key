@@ -63,3 +63,15 @@ The temporary probe was removed; registry and available memory returned to 60800
 ## Superseded approaches and limits
 
 The historical external-challenge path was superseded by card-controlled challenge initialization and authenticated streaming. Resident full Poseidon tables and early constructor layouts failed memory-fit work; shared workspace and bounded public record buffering enabled the physical signer. Public inverse witnesses are verified before acceleration, and invalid sessions revoke. Per-term modular reduction before exact halving is mathematically invalid for the batched identity. The 7F T3 Barrett path and M3.87 Barrett T6 reducer were correct but slower on measured cards. None of these results establishes trusted transaction approval, side-channel or fault resistance, live interoperability, independent review, or production readiness.
+
+## P0.4-R1 — Physical ZKNOX reference signing
+
+Physical JCOP4 compatibility and reference signing
+validated with three independently verified signatures.
+
+Median host-observed signing interval: 4.130233 seconds.
+
+This is a separate host-trusted challenge architecture,
+not a replacement for the M3.86b secure-element baseline.
+
+See [benchmark](../benchmarks/P0.4-R1-PHYSICAL-REFERENCE-SIGNING.md).

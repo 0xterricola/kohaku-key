@@ -68,5 +68,52 @@
     "fresh_installation_verified": false,
     "second_card_verified": false,
     "evidence": "experiments/m386b-physical-signature/expected/public-reproduction.json"
+  },
+  "p04_r1_physical_reference_signing": {
+    "milestone": "P0.4-R1",
+    "experiment_date": "2026-11-29",
+    "physical_signing_verified": true,
+    "architecture": "zknox_reference",
+    "host": "macOS",
+    "card": "JCOP4",
+    "transport": "PC/SC + Secure Channel V2",
+    "sample_count": 3,
+    "challenge_location": "host",
+    "spending_scalar_provisioning": "host_derived",
+    "upstream_revision": "7e0d650d4e6df74690a38bbdef9024296fbd05ae",
+    "cap_sha256": "236133bf7006ffb1875639f8cfff9256ca1880c4482d1d32db40d272e42d55ad",
+    "signing_latency_ms": {
+      "min": 4030.93,
+      "median": 4130.233,
+      "max": 4213.345,
+      "mean": 4124.836
+    },
+    "stage_medians_ms": {
+      "commit_ms": 3058.208,
+      "host_ms": 3.241,
+      "respond_ms": 1054.384
+    },
+    "independent_signature_verification": "3/3",
+    "changed_message_rejection": "3/3",
+    "distinct_nonce_commitments": "3/3",
+    "response_replay_rejected": true,
+    "shell_physical_execution_verified": false,
+    "production_ready": false,
+    "exact_timer_scope_review": "verified",
+    "portable_reproduction_kit": "pending",
+    "technical_report": "benchmarks/P0.4-R1-PHYSICAL-REFERENCE-SIGNING.md",
+    "timing_evidence": "benchmarks/P0.4-R1-timings.csv",
+    "shell_baseline_commit": "5d8ae4c430bab61f2a38aebe1232006d3dbdf0dc",
+    "timing_harness_sha256": "bc47dd3c3624e36496e17011b3dd182e238c015bdc1686b29fa700706175e803",
+    "timing_scope": {
+      "clock": "System.nanoTime",
+      "start": "before_B2",
+      "end": "after_B3",
+      "includes_host_challenge_computation": true,
+      "includes_transport_and_secure_channel": true,
+      "includes_authentication": false,
+      "includes_independent_verification": false,
+      "includes_signature_packing": false
+    }
   }
 }

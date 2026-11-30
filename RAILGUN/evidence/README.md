@@ -27,3 +27,13 @@ The public reduction fixture stores 24 records of 96 bytes each: 64-byte big-end
 ## Evidence limits
 
 Source manifests and sanitized logs document recorded experiments; they do not independently replay the card. The signed-message payload and unique wallet public key are intentionally omitted, so this public subset supports timing, architecture, security-regression and provenance review but not independent reconstruction of the exact physical signature. Public reduction fixtures permit independent arithmetic checks. Simulator RSA results cannot establish silicon performance. The isolated physical Barrett probe establishes reduction correctness and performance on public inputs, not complete signer behavior. Physical correction status-word rejection does not prove physical workspace erasure.
+
+## P0.4-R1 physical reference signing evidence
+
+The [benchmark report](../benchmarks/P0.4-R1-PHYSICAL-REFERENCE-SIGNING.md)
+documents the verified physical measurements.
+
+The [sanitized timing CSV](../benchmarks/P0.4-R1-timings.csv)
+contains three recorded signing samples.
+
+Original private evidence remains archived locally.
